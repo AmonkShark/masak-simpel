@@ -463,7 +463,7 @@ input,select,textarea{font-size:16px}
 <div id="vHome">
 <header class="hero"><div class="topbtns"><button class="thm" id="thm" aria-label="Ganti tema"><svg class=i aria-hidden=true><use href=#i-sun-moon /></svg></button><button class="fbtop" data-fb="Saran" aria-label="Saran dan masukan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="fbl">Saran & Masukan</span><span class="fbs">Saran</span></button></div><div class="in hgrid">
   <div>
-    <span class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#ffc53d"/><path d="M7 16h18a9 9 0 0 1-18 0z" fill="#0f3b26"/><path d="M5 16h22" stroke="#0f3b26" stroke-width="2.4" stroke-linecap="round"/><path d="M12 7c-1 1.5 1 2.5 0 4M16 6c-1 1.5 1 2.5 0 4M20 7c-1 1.5 1 2.5 0 4" stroke="#0f3b26" stroke-width="1.8" stroke-linecap="round"/></svg>Masak Simpel</span>
+    <span class="brand"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1b4332"/><path d="M7 42C12 21 30 13 57 14 54 40 38 53 7 42Z" fill="#d96b43"/><g transform="rotate(-30 33 33)"><ellipse cx="22.5" cy="33" rx="7.4" ry="5" fill="#1b4332"/><rect x="27" y="31.4" width="23" height="3.4" rx="1.7" fill="#1b4332"/></g></svg>Masak Simpel</span>
     <span class="greet" id="greet">Halo</span>
     <h1>Masak enak, <em>tanpa ribet.</em></h1>
     <p class="lead"><span id="nres">80</span> resep rumahan dari bahan dapur biasa, masing-masing dengan langkah singkat dan perkiraan biaya.</p>
@@ -1320,7 +1320,7 @@ async function uploadR(r,author){const m=mine.find(x=>x.id===r.id);if(!m)return;
 
 /* ---------- Masukan & admin ---------- */
 function drawAcct2(){const a=$("acct2");if(!a)return;a.innerHTML=isGoogle()?"":`<div class="acct"><div class="who"><b>Masuk dengan Google</b><span>Untuk membagikan resep ke Komunitas.</span></div><button class="btn gbtn" id="lgIn2">${GICON}Masuk</button></div>`;if($("lgIn2"))$("lgIn2").onclick=()=>login()}
-const ADMIN="amonkpubg@gmail.com",APPV="34";
+const ADMIN="amonkpubg@gmail.com",APPV="35";
 let fbKind="Masalah";
 function drawKind(){$("fbKind").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===fbKind));
   $("fbMsg").placeholder=fbKind==="Masalah"?"Mis. video di resep Sop Ayam tidak bisa diputar di HP Samsung saya.":fbKind==="Saran"?"Mis. tambahkan kategori minuman dan resep es teh manis.":"Tulis pertanyaanmu di sini."}
