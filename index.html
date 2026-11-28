@@ -1084,10 +1084,11 @@ let tts=false;try{tts=!!JSON.parse(localStorage.getItem("ms-tts"))}catch(e){}
 let ck={r:null,i:0},timer={end:0,left:0,run:false,tick:null},wl=null;
 async function wake(){try{if("wakeLock" in navigator){wl=await navigator.wakeLock.request("screen")}}catch(e){wl=null}}
 document.addEventListener("visibilitychange",()=>{if(!$("cook").hidden&&document.visibilityState==="visible")wake()});
-function cook(r){ck={r,i:0};$("cook").hidden=false;wake();history.pushState({c:1},"");drawCook()}
+function cook(r){const sv=store.get("ckp",null);let i=0;if(sv&&sv.n===r.n&&sv.i>0&&sv.i<r.s.length&&Date.now()-sv.t<6*36e5)i=sv.i;ck={r,i};$("cook").hidden=false;wake();history.pushState({c:1},"");drawCook();if(i>0)toast("Dilanjutkan dari langkah "+(i+1)+". Ketuk Sebelumnya untuk mengulang.")}
 function closeCook(fromPop){if($("cook").hidden)return;try{speechSynthesis.cancel()}catch(e){}clearInterval(autoT);spoken="";stopMic();$("cook").hidden=true;stopTimer();try{wl&&wl.release()}catch(e){}wl=null;if(fromPop!==true){skipPop=true;history.back()}}
 function drawCook(){
   const {r,i}=ck,n=r.s.length,fin=i>=n,m=fin?0:mins(r.s[i]);
+  store.set("ckp",fin?null:{n:r.n,i,t:Date.now()});
   $("cook").innerHTML=`<div class="ctop"><button class="x" id="cx" aria-label="Keluar"><svg class=i aria-hidden=true><use href=#i-x /></svg></button><div class="nm">${r.n}</div></div>
   <div class="prog">${r.s.map((_,j)=>`<i class="${j<=i&&!fin||fin?"d":""}"></i>`).join("")}</div>
   <div class="cmain">${fin?`<div class="cnum">SELESAI</div><div class="ctext">Masakanmu sudah jadi. Selamat makan!</div>
