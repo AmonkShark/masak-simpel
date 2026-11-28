@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var _t=JSON.parse(localStorage.getItem("ms-theme"));if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0f3b26">
+<meta name="theme-color" content="#e3f3ea">
 <meta name="description" content="Resep masakan rumahan simpel dengan bahan dapur biasa, lengkap dengan video.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -21,19 +21,19 @@
 <style>
 /* Layout: app HP — 4 tampilan (Beranda, Mingguan, Belanja, Koleksi) dengan nav bawah; resep & mode masak sebagai lembar layar penuh */
 :root{
-  --bg:#f5f7f2;--surface:#ffffff;--fg:#12241a;--muted:#6b7a70;--line:#e4ebe2;
-  --deep:#0f3b26;--deep2:#17573a;--accent:#1f8a52;--accent-soft:#e3f3e8;--tang:#ff7a1a;--tang-soft:#fff0e3;--sun:#ffc53d;--red:#e5484d;
+  --bg:#f7faf5;--surface:#ffffff;--fg:#12261d;--muted:#4e6359;--line:#e3ece7;
+  --deep:#156b43;--deep2:#1d7d50;--accent:#156b43;--accent-soft:#e3f3ea;--chip-ink:#124830;--tang-btn:#c84b00;--tang-ink:#c84b00;--hero-a:#e3f3ea;--hero-b:#f7faf5;--hero-fg:#12261d;--nav-bg:#ffffff;--tang:#ff7a1a;--tang-soft:#fff0e3;--sun:#ffc53d;--red:#e5484d;
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --body:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;
   --sh:0 2px 4px rgba(15,59,38,.05),0 12px 28px rgba(15,59,38,.10);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#0b130e;--surface:#152119;--fg:#ecf3ee;--muted:#9db1a3;--line:#23342a;
-  --deep:#0a2a1a;--deep2:#103a25;--accent:#5fd393;--accent-soft:#183324;--tang:#ff9447;--tang-soft:#3a2414;
+  --bg:#0d1612;--surface:#16241d;--fg:#f1f7f4;--muted:#9bb2a7;--line:#24382e;
+  --deep:#1d7d50;--deep2:#24935f;--accent:#34c77b;--accent-soft:#1e352a;--chip-ink:#a7e8c5;--tang:#ff8a3d;--tang-soft:#3a2414;--tang-ink:#ff8a3d;--tang-btn:#c84b00;--hero-a:#16241d;--hero-b:#0d1612;--hero-fg:#f1f7f4;--nav-bg:#16241d;
   --sh:0 2px 4px rgba(0,0,0,.3),0 12px 28px rgba(0,0,0,.4);color-scheme:dark}}
 :root[data-theme=dark]{
-  --bg:#0b130e;--surface:#152119;--fg:#ecf3ee;--muted:#9db1a3;--line:#23342a;
-  --deep:#0a2a1a;--deep2:#103a25;--accent:#5fd393;--accent-soft:#183324;--tang:#ff9447;--tang-soft:#3a2414;
+  --bg:#0d1612;--surface:#16241d;--fg:#f1f7f4;--muted:#9bb2a7;--line:#24382e;
+  --deep:#1d7d50;--deep2:#24935f;--accent:#34c77b;--accent-soft:#1e352a;--chip-ink:#a7e8c5;--tang:#ff8a3d;--tang-soft:#3a2414;--tang-ink:#ff8a3d;--tang-btn:#c84b00;--hero-a:#16241d;--hero-b:#0d1612;--hero-fg:#f1f7f4;--nav-bg:#16241d;
   --sh:0 2px 4px rgba(0,0,0,.3),0 12px 28px rgba(0,0,0,.4);color-scheme:dark}
 :root[data-theme=light]{color-scheme:light}
 
@@ -87,11 +87,11 @@ button{border:0;background:none;padding:0;cursor:pointer}
 .sw{display:flex;gap:10px;align-items:center}
 .search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:20px;padding:0 8px 0 18px;height:60px;box-shadow:var(--sh)}
 .search svg{flex:none;color:var(--accent)}
-.search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:16px;font-weight:500;height:100%}
+.search:focus-within{box-shadow:0 0 0 2px var(--accent),var(--sh)}.search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:16px;font-weight:500;height:100%}
 .search input::placeholder{color:var(--muted)}
 .search input::-webkit-search-cancel-button{display:none}
 #clr{width:44px;height:44px;border-radius:14px;background:var(--bg);color:var(--muted)}
-.fbtn{flex:none;width:60px;height:60px;border-radius:20px;background:var(--tang);color:#fff;display:grid;place-items:center;box-shadow:var(--sh);position:relative}
+.fbtn{flex:none;width:60px;height:60px;border-radius:20px;background:var(--tang-btn,#c2410c);color:#fff;display:grid;place-items:center;box-shadow:var(--sh);position:relative}
 .fbtn .dot{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--deep);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
 
 h2.h{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -142,7 +142,7 @@ section.blk{margin-top:26px;display:grid;gap:14px}
 .donebadge{position:absolute;left:8px;top:8px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:999px;z-index:1}
 .fav{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .cbody{padding:10px 6px 6px;display:grid;gap:2px}
-.cbody .k{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--tang)}
+.cbody .k{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--tang-ink,#c2410c)}
 .cbody h3{font-family:var(--display);font-weight:600;font-size:1.04rem;line-height:1.2;margin:0}
 .cbody .sub{font-size:.75rem;color:var(--muted);font-weight:600}
 .match{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;justify-self:start;margin-top:4px}
@@ -154,7 +154,7 @@ section.blk{margin-top:26px;display:grid;gap:14px}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:16px;font-weight:800;font-size:.92rem;text-decoration:none;white-space:nowrap}
 .btn.pri{background:var(--deep);color:#fff}
-.btn.org{background:var(--tang);color:#fff}
+.btn.org{background:var(--tang-btn,#c2410c);color:#fff}
 .btn.sec{background:var(--surface);border:1.5px solid var(--line);color:var(--fg)}
 .btn.wa{background:#25d366;color:#08331a}
 .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -163,7 +163,7 @@ section.blk{margin-top:26px;display:grid;gap:14px}
 /* Bottom nav */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:8;background:var(--deep);border-radius:24px;padding:6px;display:flex;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(calc(100% - 24px),500px)}
 .nav button{flex:1;min-width:0;color:rgba(255,255,255,.7);font-weight:700;font-size:.66rem;padding:8px 4px;border-radius:18px;display:grid;justify-items:center;gap:3px;position:relative}
-.nav button[aria-pressed="true"]{background:var(--tang);color:#fff}
+.nav button[aria-pressed="true"]{background:#c2410c;color:#fff}
 .nav .nb{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:var(--sun);color:#12241a;font-size:.65rem;font-weight:800;display:grid;place-items:center;padding:0 4px}
 
 /* Sheet (recipe) */
@@ -201,7 +201,7 @@ section.blk{margin-top:26px;display:grid;gap:14px}
 .st .tx{background:var(--surface);border-radius:20px;box-shadow:var(--sh);padding:14px 16px;font-weight:500;min-height:44px}
 .st .tm{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:800;color:var(--tang)}
 .tip{background:var(--tang-soft);border-radius:20px;padding:16px 18px;font-size:.93rem;display:flex;gap:12px;align-items:flex-start}
-.tip b{font-size:.7rem;letter-spacing:.1em;background:var(--tang);color:#fff;padding:4px 9px;border-radius:999px;flex:none;margin-top:2px}
+.tip b{font-size:.7rem;letter-spacing:.1em;background:var(--tang-btn,#c2410c);color:#fff;padding:4px 9px;border-radius:999px;flex:none;margin-top:2px}
 .note{width:100%;min-height:90px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);padding:14px;font-size:16px;resize:vertical}
 .video{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:var(--sh)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -415,18 +415,58 @@ input,select,textarea{font-size:16px}
 .instb img{width:44px;height:44px;border-radius:12px;flex:none}.instb b{display:block;font-size:.98rem}.instb small{color:var(--muted)}.instb .go{background:#1f7a4a;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:700;flex:none}.instb .x{background:none;border:0;color:var(--muted);font-size:1.3rem;padding:4px;flex:none}
 .instm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}.instm>div{background:var(--surface);color:var(--fg);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px 26px;max-height:88vh;overflow:auto}
 .instm h3{margin:0 0 4px}.instm ol{padding-left:22px;margin:8px 0 14px;line-height:1.65}.instm .opt{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}.instm .bt{display:block;text-align:center;background:#1f7a4a;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:12px;font-weight:700;width:100%;font-size:1rem}.instm .cl{margin-top:14px;background:none;border:1px solid var(--line);color:var(--fg)}
+
+.i{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;flex:none;display:inline-block}
+.emo{filter:none}.emo .i{width:1em;height:1em;stroke-width:1.4;color:var(--deep2);opacity:.55}
+.art{font-size:3rem}.art .emo{transform:translateY(-6px)}
+.ice .i{width:26px;height:26px;stroke-width:1.6;color:var(--deep2)}
+.reg .re{color:var(--deep2)}.reg .re .i{width:18px;height:18px}
+.thm .i{width:20px;height:20px}
+
+/* ===== Tampilan segar (arahan Gemini, Nov 2026) ===== */
+.hero{background:linear-gradient(180deg,var(--hero-a) 0%,var(--hero-b) 100%);color:var(--hero-fg);border-radius:0 0 28px 28px}
+.hero::before{background-image:radial-gradient(rgba(21,107,67,.10) 1.2px,transparent 1.2px)}
+.hero h1 em{color:var(--tang-ink)}
+.greet,.lead{opacity:1;color:var(--muted)}
+.thm{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.fbtop{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.dice{box-shadow:0 8px 20px -6px rgba(200,75,0,.35);background:var(--tang-btn);color:#fff}
+.pc{border-color:var(--surface);box-shadow:0 14px 30px -8px rgba(18,38,29,.30);background:var(--accent-soft)}
+.pc1{transform:rotate(-3deg)}.pc2{transform:rotate(2deg)}.pc3{transform:rotate(-1deg)}
+.phead{background:linear-gradient(180deg,var(--hero-a),var(--hero-b));color:var(--hero-fg)}
+.phead p{opacity:1;color:var(--muted)}
+:root{--sh:0 1px 2px rgba(18,38,29,.04),0 8px 24px -6px rgba(18,38,29,.08)}
+.card{border:1px solid var(--line);border-radius:20px;box-shadow:none}
+.card:hover{box-shadow:0 8px 24px -6px rgba(18,38,29,.12);transform:translateY(-2px)}
+.art{border-radius:14px}
+.search{border:1px solid var(--line);box-shadow:0 8px 24px -6px rgba(18,38,29,.10);border-radius:16px}
+.fbtn{border-radius:16px}
+.cat{color:var(--muted)}.cat[aria-pressed="true"]{color:var(--chip-ink)}
+.cat .ic{box-shadow:none;border:1px solid var(--line)}
+.nav{background:var(--nav-bg);border:1px solid var(--line);box-shadow:0 8px 24px -6px rgba(18,38,29,.18)}
+.nav button{color:var(--muted)}
+.nav button[aria-pressed="true"]{background:var(--accent-soft);color:var(--chip-ink)}
+.nav button[aria-pressed="true"] svg{stroke-width:2.6}
+.chal{background:linear-gradient(135deg,#156b43,#1d7d50)}
+.btn.pri{background:var(--accent);color:#fff}
+.reg{box-shadow:none}
+.fx,.x,#clr,.sbtn,.ctop .x,.shh .x{display:inline-flex;align-items:center;justify-content:center}.fx .i,.x .i,#clr .i,.sbtn .i{width:20px;height:20px}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.blk{grid-template-columns:minmax(0,1fr)}.blk>*{min-width:0}
 </style>
 </head>
 <body>
+<!-- Ikon: Lucide (ISC License, lucide.dev) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /> <path d="M12 9v4l2 2" /> <path d="M5 3 2 6" /> <path d="m22 6-3-3" /> <path d="M6.38 18.7 4 21" /> <path d="M17.64 18.67 20 21" /></symbol><symbol id="i-backpack" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /> <path d="M8 10h8" /> <path d="M8 18h8" /> <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" /> <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol><symbol id="i-bug" viewBox="0 0 24 24"><path d="m8 2 1.88 1.88" /> <path d="M14.12 3.88 16 2" /> <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" /> <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" /> <path d="M12 20v-9" /> <path d="M6.53 9C4.6 8.8 3 7.1 3 5" /> <path d="M6 13H2" /> <path d="M3 21c0-2.1 1.7-3.9 3.8-4" /> <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" /> <path d="M22 13h-4" /> <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /></symbol><symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" /> <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" /> <path d="M2 21h20" /> <path d="M7 8v3" /> <path d="M12 8v3" /> <path d="M17 8v3" /> <path d="M7 4h.01" /> <path d="M12 4h.01" /> <path d="M17 4h.01" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-chef-hat" viewBox="0 0 24 24"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" /> <path d="M6 17h12" /></symbol><symbol id="i-circle-check-big" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol><symbol id="i-cloud-rain" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 14v6" /> <path d="M8 14v6" /> <path d="M12 16v6" /></symbol><symbol id="i-cooking-pot" viewBox="0 0 24 24"><path d="M2 12h20" /> <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="m4 8 16-4" /> <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8" /></symbol><symbol id="i-cup-soda" viewBox="0 0 24 24"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8" /> <path d="M5 8h14" /> <path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" /> <path d="m12 8 1-6h2" /></symbol><symbol id="i-drumstick" viewBox="0 0 24 24"><path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23" /> <path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59" /></symbol><symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></symbol><symbol id="i-flower-2" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" /></symbol><symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M12 10v6" /> <path d="M9 13h6" /> <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /> <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /> <path d="M11 12 5.12 2.2" /> <path d="m13 12 5.88-9.8" /> <path d="M8 7h8" /> <circle cx="12" cy="17" r="5" /> <path d="M12 18v-2h-.5" /></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <line x1="12" x2="12" y1="19" y2="22" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol><symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1" /> <rect x="6" y="4" width="4" height="16" rx="1" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-sailboat" viewBox="0 0 24 24"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z" /> <path d="M21 14 10 2 3 14h18Z" /> <path d="M10 2v16" /></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-soup" viewBox="0 0 24 24"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z" /> <path d="M7 21h10" /> <path d="M19.5 12 22 6" /> <path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62" /> <path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62" /> <path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62" /></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.9 4.9 1.4 1.4" /> <path d="m17.7 17.7 1.4 1.4" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.3 17.7-1.4 1.4" /> <path d="m19.1 4.9-1.4 1.4" /></symbol><symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 2v8" /> <path d="m4.93 10.93 1.41 1.41" /> <path d="M2 18h2" /> <path d="M20 18h2" /> <path d="m19.07 10.93-1.41 1.41" /> <path d="M22 22H2" /> <path d="m8 6 4-4 4 4" /> <path d="M16 18a4 4 0 0 0-8 0" /></symbol><symbol id="i-tree-palm" viewBox="0 0 24 24"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" /> <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /> <path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35" /> <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-wheat" viewBox="0 0 24 24"><path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol></svg>
 
 <!-- ===== BERANDA ===== -->
 <div id="vHome">
-<header class="hero"><div class="topbtns"><button class="thm" id="thm" aria-label="Ganti tema">🌓</button><button class="fbtop" data-fb="Saran" aria-label="Saran dan masukan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="fbl">Saran & Masukan</span><span class="fbs">Saran</span></button></div><div class="in hgrid">
+<header class="hero"><div class="topbtns"><button class="thm" id="thm" aria-label="Ganti tema"><svg class=i aria-hidden=true><use href=#i-sun-moon /></svg></button><button class="fbtop" data-fb="Saran" aria-label="Saran dan masukan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="fbl">Saran & Masukan</span><span class="fbs">Saran</span></button></div><div class="in hgrid">
   <div>
     <span class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#ffc53d"/><path d="M7 16h18a9 9 0 0 1-18 0z" fill="#0f3b26"/><path d="M5 16h22" stroke="#0f3b26" stroke-width="2.4" stroke-linecap="round"/><path d="M12 7c-1 1.5 1 2.5 0 4M16 6c-1 1.5 1 2.5 0 4M20 7c-1 1.5 1 2.5 0 4" stroke="#0f3b26" stroke-width="1.8" stroke-linecap="round"/></svg>Masak Simpel</span>
-    <span class="greet" id="greet">Halo!</span>
+    <span class="greet" id="greet">Halo</span>
     <h1>Masak enak, <em>tanpa ribet.</em></h1>
-    <p class="lead"><span id="nres">80</span> resep rumahan dari bahan dapur biasa. Ikuti langkahnya, tonton videonya, langsung jadi.</p>
+    <p class="lead"><span id="nres">80</span> resep rumahan dari bahan dapur biasa, masing-masing dengan langkah singkat dan perkiraan biaya.</p>
     <div class="hbtns">
       <button class="dice" id="dice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Masak apa hari ini?</button>
       <button class="ghost" id="newR"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Buat resep sendiri</button>
@@ -440,7 +480,7 @@ input,select,textarea{font-size:16px}
   <label class="search">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Cari menu atau bahan…" autocomplete="off" aria-label="Cari menu atau bahan">
-    <button id="clr" hidden aria-label="Hapus pencarian">✕</button>
+    <button id="clr" hidden aria-label="Hapus pencarian"><svg class=i aria-hidden=true><use href=#i-x /></svg></button>
   </label>
   <button class="fbtn" id="fOpen" aria-label="Filter bahan dan label"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="dot" id="fDot" hidden>0</span></button>
 </div></div></div>
@@ -453,7 +493,7 @@ input,select,textarea{font-size:16px}
   <section class="blk"><h2 class="h">Kategori</h2><div class="cats" id="cats"></div><div class="lchips" id="lchips"></div></section>
   <section class="blk" id="fastBlk"><h2 class="h">Paling cepat <small>≤ 10 menit</small></h2><div class="rail" id="rail"></div></section>
   <section class="blk"><h2 class="h"><span id="ttl">Semua menu</span><small id="count"></small></h2><div class="grid" id="grid"></div></section>
-  <p class="credit"><a href="tentang.html" style="color:inherit"><b>Tentang</b></a> · Dibuat oleh <b>Moh Amin</b> · Foto masakan dari <a href="kredit.html" style="color:inherit">Wikimedia Commons</a> · Video dari YouTube · <a href="privacy.html" style="color:inherit">Kebijakan Privasi</a> · <a href="resep/" style="color:inherit">Daftar semua resep</a> · <a href="#" id="fbLink" style="color:inherit">Kirim masukan</a></p>
+  <p class="credit"><a href="tentang.html" style="color:inherit"><b>Tentang</b></a> · Dibuat oleh <b>Moh Amin</b> · Foto masakan dari <a href="kredit.html" style="color:inherit">Wikimedia Commons</a> · Video dari YouTube · <a href="privacy.html" style="color:inherit">Kebijakan Privasi</a> · <a href="resep/" style="color:inherit">Daftar semua resep</a> · <button type="button" id="fbLink" style="color:inherit;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer">Kirim masukan</button></p>
 </div>
 </div>
 
@@ -462,7 +502,7 @@ input,select,textarea{font-size:16px}
   <header class="phead"><div class="in"><h1>Menu Seminggu</h1><p>Satu sayur dan satu lauk untuk setiap hari. Tidak suka? Acak ulang per hari.</p></div></header>
   <div class="in">
     <section class="blk"><div class="row"><button class="btn sec" id="pShuffle">Acak ulang semua</button><button class="btn org" id="pShop">Masukkan ke daftar belanja</button></div></section>
-    <section class="blk"><div class="remind"><div><b>⏰ Pengingat masak</b><span>Masukkan menu minggu ini ke kalender HP-mu, lengkap dengan alarm.</span></div><div class="row"><input type="time" id="remT" value="16:30" aria-label="Jam pengingat"><button class="btn org" id="remB">Pasang di Kalender</button></div></div></section>
+    <section class="blk"><div class="remind"><div><b><svg class=i aria-hidden=true><use href=#i-alarm-clock /></svg> Pengingat masak</b><span>Masukkan menu minggu ini ke kalender HP-mu, lengkap dengan alarm.</span></div><div class="row"><input type="time" id="remT" value="16:30" aria-label="Jam pengingat"><button class="btn org" id="remB">Pasang di Kalender</button></div></div></section>
     <section class="blk"><div class="wtot" id="wtot"></div><div class="days" id="days"></div></section>
   </div>
 </div>
@@ -494,23 +534,23 @@ input,select,textarea{font-size:16px}
     <section class="blk"><label class="smart"><input type="checkbox" id="awakeT"> <span><b>Layar tetap menyala</b> · HP tidak mati/terkunci sendiri selama Masak Simpel terbuka</span></label></section>
     <section class="blk"><h2 class="h">Cadangkan data</h2>
       <p style="margin:0;color:var(--muted)">Favorit, catatan, riwayat, daftar belanja, menu mingguan, dan resep buatanmu tersimpan di HP ini. Simpan cadangannya supaya tidak hilang saat ganti HP atau menghapus data.</p>
-      <div class="help"><button class="btn sec" id="expBtn">⬇ Simpan cadangan</button><label class="btn sec" for="impIn" style="cursor:pointer">⬆ Pulihkan dari file</label><input type="file" id="impIn" accept=".json,application/json" hidden></div></section>
+      <div class="help"><button class="btn sec" id="expBtn"><svg class=i aria-hidden=true><use href=#i-download /></svg> Simpan cadangan</button><label class="btn sec" for="impIn" style="cursor:pointer"><svg class=i aria-hidden=true><use href=#i-upload /></svg> Pulihkan dari file</label><input type="file" id="impIn" accept=".json,application/json" hidden></div></section>
     <section class="blk"><h2 class="h">Bantuan &amp; Masukan</h2>
       <p style="margin:0;color:var(--muted)">Ada yang tidak berfungsi atau punya ide fitur dan resep baru? Kirim ke kami. Semua masukan kami baca.</p>
-      <div class="help"><button class="btn sec" data-fb="Masalah">🐞 Laporkan masalah</button><button class="btn sec" data-fb="Saran">💡 Kirim saran</button><button class="btn sec" data-fb="Pertanyaan">❓ Tanya</button></div>
-      <button class="btn pri" id="adminBtn" hidden>📥 Kotak Masukan (admin)</button></section>
+      <div class="help"><button class="btn sec" data-fb="Masalah"><svg class=i aria-hidden=true><use href=#i-bug /></svg> Laporkan masalah</button><button class="btn sec" data-fb="Saran"><svg class=i aria-hidden=true><use href=#i-lightbulb /></svg> Kirim saran</button><button class="btn sec" data-fb="Pertanyaan"><svg class=i aria-hidden=true><use href=#i-circle-help /></svg> Tanya</button></div>
+      <button class="btn pri" id="adminBtn" hidden><svg class=i aria-hidden=true><use href=#i-inbox /></svg> Kotak Masukan (admin)</button></section>
     <section class="blk" id="about"><h2 class="h">Tentang Masak Simpel</h2>
       <div style="display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:16px;padding:14px;margin:6px 0 12px"><img src="icon-192.png" alt="" width="56" height="56" style="border-radius:14px;flex:none"><div><div style="font-weight:700;font-size:1.05rem">Dibuat oleh Moh Amin</div><div style="color:var(--muted);font-size:.9rem">Pembuat &amp; pengembang Masak Simpel</div></div></div>
       <p style="margin:0 0 10px;color:var(--muted)">Masak Simpel adalah aplikasi resep gratis untuk kamu yang tidak suka ribet di dapur: bahan mudah dicari, langkah singkat, semua resep halal.</p>
       <ul style="margin:0 0 12px;padding-left:20px;color:var(--muted);line-height:1.7"><li>125+ resep simpel dengan foto, biaya &amp; kalori</li><li>Masakan khas daerah se-Indonesia</li><li>Menu hari ini &amp; filter pintar</li><li>Daftar belanja otomatis</li><li>Video YouTube &amp; TikTok di aplikasi</li><li>Buat &amp; bagikan resep sendiri</li></ul>
-      <div class="help"><a class="btn sec" href="tentang.html" style="text-decoration:none">ℹ️ Selengkapnya</a><button class="btn sec" id="shareApp">📤 Bagikan aplikasi</button><button class="btn sec" id="instAbout" hidden>📲 Pasang di Android</button></div>
+      <div class="help"><a class="btn sec" href="tentang.html" style="text-decoration:none">ℹ️ Selengkapnya</a><button class="btn sec" id="shareApp"><svg class=i aria-hidden=true><use href=#i-share-2 /></svg> Bagikan aplikasi</button><button class="btn sec" id="instAbout" hidden><svg class=i aria-hidden=true><use href=#i-smartphone /></svg> Pasang di Android</button></div>
       <p style="margin:10px 0 0;color:var(--muted);font-size:.8rem">Versi <span id="appVer"></span> · © 2026 Moh Amin</p></section>
   </div>
 </div>
 
 <!-- ===== KOMUNITAS ===== -->
 <div id="vComm" hidden>
-  <header class="phead"><div class="in"><h1>Komunitas</h1><p>Resep buatan pengguna Masak Simpel. Ketuk ♥ untuk resep yang kamu suka.</p></div></header>
+  <header class="phead"><div class="in"><h1>Komunitas</h1><p>Resep buatan pengguna Masak Simpel. Ketuk <svg class=i aria-hidden=true><use href=#i-heart /></svg> untuk resep yang kamu suka.</p></div></header>
   <div class="in">
     <section class="blk"><div id="acct"></div><div class="seg"><button id="cNew" aria-pressed="true">Terbaru</button><button id="cTop" aria-pressed="false">Terpopuler</button><button id="cMine" aria-pressed="false">Punyaku</button></div></section>
     <section class="blk"><label class="cq"><input id="cQ" placeholder="Cari resep komunitas…" autocomplete="off" aria-label="Cari resep komunitas"></label><div class="lchips" id="cCat"></div><div id="cStat"></div><div class="grid" id="cgrid"></div><button class="btn sec" id="cMore" hidden>Muat lebih banyak</button></section>
@@ -526,7 +566,7 @@ input,select,textarea{font-size:16px}
 </nav>
 
 <div class="fs" id="fs"><div class="fpanel">
-  <div class="fhead"><div><h3>Filter</h3><p>Bawang, garam, gula, dan minyak dianggap sudah ada.</p></div><button class="fx" id="fClose" aria-label="Tutup">✕</button></div>
+  <div class="fhead"><div><h3>Filter</h3><p>Bawang, garam, gula, dan minyak dianggap sudah ada.</p></div><button class="fx" id="fClose" aria-label="Tutup"><svg class=i aria-hidden=true><use href=#i-x /></svg></button></div>
   <div class="fbody" id="fBody"></div>
   <div class="ffoot"><button class="btn sec" id="fReset">Reset</button><button class="btn pri" id="fApply">Tampilkan menu</button></div>
 </div></div>
@@ -535,7 +575,7 @@ input,select,textarea{font-size:16px}
 <div class="sheet" id="ed" role="dialog" aria-modal="true" style="z-index:25"></div>
 <div class="cook" id="cook" role="dialog" aria-modal="true" hidden></div>
 <div class="fs" id="fb"><div class="fpanel">
-  <div class="fhead"><div><h3>Kirim masukan</h3><p>Ceritakan masalah, saran, atau pertanyaanmu.</p></div><button class="fx" id="fbClose" aria-label="Tutup">✕</button></div>
+  <div class="fhead"><div><h3>Kirim masukan</h3><p>Ceritakan masalah, saran, atau pertanyaanmu.</p></div><button class="fx" id="fbClose" aria-label="Tutup"><svg class=i aria-hidden=true><use href=#i-x /></svg></button></div>
   <form class="fbody" id="fbForm" novalidate>
     <div class="seg" id="fbKind"><button type="button" data-k="Masalah">Masalah</button><button type="button" data-k="Saran">Saran</button><button type="button" data-k="Pertanyaan">Pertanyaan</button></div>
     <div class="fld"><label for="fbMsg">Pesan</label><textarea id="fbMsg" rows="5" maxlength="2000"></textarea></div>
@@ -544,22 +584,24 @@ input,select,textarea{font-size:16px}
     <button class="btn pri" type="submit" id="fbSend">Kirim</button>
   </form></div></div>
 <div class="fs" id="adm"><div class="fpanel">
-  <div class="fhead"><div><h3>Panel Admin</h3><p>Hanya terlihat oleh admin.</p></div><button class="fx" id="admClose" aria-label="Tutup">✕</button></div>
+  <div class="fhead"><div><h3>Panel Admin</h3><p>Hanya terlihat oleh admin.</p></div><button class="fx" id="admClose" aria-label="Tutup"><svg class=i aria-hidden=true><use href=#i-x /></svg></button></div>
   <div class="fbody"><div id="admStats"></div><h4 style="margin:18px 0 8px">Kotak Masukan</h4><div id="admList"></div></div></div></div>
 <div class="instb" id="instB" hidden><img src="icon-192.png" alt=""><div style="flex:1;min-width:0"><b>Pasang Masak Simpel</b><small>Gratis · ringan · bisa offline</small></div><button class="go" id="instGo">Pasang</button><button class="x" id="instX" aria-label="Tutup">×</button></div>
 <div class="instm" id="instM" hidden><div>
-<h3>📲 Pasang aplikasi di Android</h3><p style="margin:0;color:var(--muted)">Pilih salah satu cara. Keduanya gratis dan aman.</p>
+<h3><svg class=i aria-hidden=true><use href=#i-smartphone /></svg> Pasang aplikasi di Android</h3><p style="margin:0;color:var(--muted)">Pilih salah satu cara. Keduanya gratis dan aman.</p>
 <div class="opt"><b>Cara 1 – Langsung dari browser (paling mudah)</b>
 <ol><li>Ketuk tombol <b>Pasang sekarang</b> di bawah, lalu <b>Instal</b>.</li><li>Kalau tombolnya tidak muncul: ketuk menu <b>⋮</b> di pojok kanan atas Chrome.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Ikon Masak Simpel muncul di layar HP. Selesai!</li></ol>
 <button class="bt" id="instNow" hidden>Pasang sekarang</button></div>
 <div class="opt"><b>Cara 2 – Download file APK</b>
 <ol><li>Ketuk <b>Download APK</b>, tunggu sampai selesai.</li><li>Buka file <b>MasakSimpel.apk</b> dari notifikasi atau folder <b>Download</b>.</li><li>Kalau muncul peringatan, ketuk <b>Setelan</b> → aktifkan <b>Izinkan dari sumber ini</b>, lalu kembali.</li><li>Ketuk <b>Instal</b>, lalu <b>Buka</b>.</li></ol>
-<a class="bt" href="MasakSimpel.apk" download>⬇ Download APK (±1 MB)</a></div>
+<a class="bt" href="MasakSimpel.apk" download><svg class=i aria-hidden=true><use href=#i-download /></svg> Download APK (±1 MB)</a></div>
 <p style="color:var(--muted);font-size:.85rem;margin:12px 0 0">Aplikasi akan memperbarui dirinya sendiri, tidak perlu install ulang.</p>
 <button class="bt cl" id="instC">Tutup</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+const I=n=>`<svg class=i aria-hidden=true><use href=#i-${n} /></svg>`;const KI={"Tumis": "cooking-pot", "Sop": "soup", "Sambal": "flame", "Lauk": "drumstick", "Nasi & Mie": "utensils", "Gorengan": "wheat", "Kue & Camilan": "cake", "Minuman": "cup-soda", "Khas Daerah": "chef-hat"};const ART=r=>I(KI[r.k]||"utensils");
+
 const $=id=>document.getElementById(id);
 const R=[
  {n:"Tumis Kangkung",k:"Tumis",t:10,e:"🥬",c:"#d6ecd0",v:"RRd7NGS2wGA",i:["kangkung","cabai"],b:["1 ikat kangkung","3 siung bawang merah","2 siung bawang putih","3 buah cabai","1 sdt garam","½ sdt gula","2 sdm minyak"],
@@ -869,17 +911,17 @@ let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on"
 
 /* ---------- Beranda ---------- */
 const h=new Date().getHours();
-$("greet").textContent=h<11?"Selamat pagi 👋":h<15?"Selamat siang 👋":h<18?"Selamat sore 👋":"Selamat malam 👋";
+$("greet").textContent=h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam";
 $("collage").innerHTML=[["Nasi Goreng Kecap","pc1"],["Tumis Kangkung","pc2"],["Telur Balado","pc3"]].map(([n,c])=>{const r=byName(n);return `<div class="pc ${c}"><img src="${img(r)}" alt=""><span>${r.t} menit</span></div>`}).join("");
 function drawCats(){
   if(cat!=="Semua"&&!R.some(r=>r.k===cat))cat="Semua";
-  $("cats").innerHTML=CATS.filter(([c])=>c==="Semua"||R.some(r=>r.k===c)).map(([c,n,e])=>{const r=n&&byName(n);return `<button class="cat" aria-pressed="${c===cat}" data-c="${c}"><span class="ic">${r?`<img src="${img(r)}" alt="" loading="lazy">`:`<b class="ice">${e}</b>`}</span>${c}</button>`}).join("");
+  $("cats").innerHTML=CATS.filter(([c])=>c==="Semua"||R.some(r=>r.k===c)).map(([c,n,e])=>{const r=n&&byName(n);return `<button class="cat" aria-pressed="${c===cat}" data-c="${c}"><span class="ic">${r?`<img src="${img(r)}" alt="" loading="lazy">`:`<b class="ice">${I("utensils")}</b>`}</span>${c}</button>`}).join("");
   $("cats").querySelectorAll(".cat").forEach(b=>b.onclick=()=>{cat=b.dataset.c;drawCats();drawGrid()});
   $("lchips").innerHTML=LABELS.map(l=>`<button class="lchip" aria-pressed="${labels.has(l)}" data-l="${l}">${l}</button>`).join("");
   $("lchips").querySelectorAll(".lchip").forEach(b=>b.onclick=()=>{const l=b.dataset.l;labels.has(l)?labels.delete(l):labels.add(l);store.set("labels",[...labels]);drawCats();drawGrid()});
 }
 function drawRail(){
-  $("rail").innerHTML=R.filter(r=>r.t<=10).map(r=>`<button class="fcard ${img(r)?"has":""}" data-n="${esc(r.n)}">${ph(r)}<span class="badge">⚡ ${r.t} MENIT</span><div><div class="t">${r.n}</div><div class="m">${r.k} · ${r.s.length} langkah</div></div></button>`).join("");
+  $("rail").innerHTML=R.filter(r=>r.t<=10).map(r=>`<button class="fcard ${img(r)?"has":""}" data-n="${esc(r.n)}">${ph(r)}<span class="badge"><svg class=i aria-hidden=true><use href=#i-zap /></svg> ${r.t} MENIT</span><div><div class="t">${r.n}</div><div class="m">${r.k} · ${r.s.length} langkah</div></div></button>`).join("");
   $("rail").querySelectorAll(".fcard").forEach(c=>c.onclick=()=>openR(byName(c.dataset.n)));
 }
 function filtered(){
@@ -895,8 +937,8 @@ function filtered(){
 function card(r,showMatch){
   return `<div class="card" tabindex="0" role="button" data-n="${esc(r.n)}">
     <button class="fav" data-f="${esc(r.n)}" aria-label="Favorit">${HEART(favs.has(r.n))}</button>
-    <div class="art ${img(r)?"has":""}" style="background:${r.c}"><span class="emo">${r.e}</span>${ph(r)}<span class="time">⏱ ${r.t} mnt</span>${done[r.n]?`<span class="donebadge">✓ Pernah dimasak</span>`:""}</div>
-    <div class="cbody"><span class="k">${r.k}</span><h3>${r.n}</h3><span class="sub">${r.d?"📍 "+r.d+" · ":""}${r.own||r.comm?"":"± "+rp(est(r).rp/2)+"/porsi · "}${r.L.slice(0,2).join(" · ")||r.b.length+" bahan"}</span>
+    <div class="art ${img(r)?"has":""}" style="background:${r.c}"><span class="emo">${ART(r)}</span>${ph(r)}<span class="time"><svg class=i aria-hidden=true><use href=#i-clock /></svg> ${r.t} mnt</span>${done[r.n]?`<span class="donebadge">✓ Pernah dimasak</span>`:""}</div>
+    <div class="cbody"><span class="k">${r.k}</span><h3>${r.n}</h3><span class="sub">${r.d?"<svg class=i aria-hidden=true><use href=#i-map-pin /></svg> "+r.d+" · ":""}${r.own||r.comm?"":"± "+rp(est(r).rp/2)+"/porsi · "}${r.L.slice(0,2).join(" · ")||r.b.length+" bahan"}</span>
     ${showMatch?(miss(r).length?`<span class="match no">Kurang: ${miss(r).join(", ")}</span>`:`<span class="match ok">✓ Bahan lengkap</span>`):""}</div></div>`;
 }
 function bindCards(box){
@@ -909,7 +951,7 @@ function drawGrid(){
   $("clr").hidden=!searching;$("fDot").hidden=!nf;$("fDot").textContent=nf;
   $("fastBlk").hidden=searching||byIng||labels.size>0||!!spec||!!reg||!!fx.t||!!fx.c||!!(fx.al||[]).length||!!(fx.dt||[]).length;
   const list=filtered();
-  $("ttl").textContent=byIng?"Cocok dengan bahanmu":searching?"Hasil pencarian":reg?"Masakan khas "+reg:spec?SPEC[spec].t:cat==="Semua"?"Semua menu":"Menu "+cat;
+  $("ttl").textContent=byIng?"Cocok dengan bahanmu":searching?"Hasil pencarian":reg?"Masakan khas "+reg:spec?SPEC[spec].t.replace(/<[^>]*>/g,"").trim():cat==="Semua"?"Semua menu":"Menu "+cat;
   $("count").textContent=list.length+" menu";
   $("grid").innerHTML=list.length?list.map(r=>card(r,byIng)).join(""):`<div class="empty"><b>Belum ada yang cocok</b>Coba kata lain, kurangi filter, atau tambah bahan.</div>`;
   bindCards($("grid"));
@@ -944,30 +986,30 @@ function scale(s,k){if(k===1)return s;const m=s.match(/^(\d+(?:,\d+)?|½|¼|¾)(
 /* ---------- Resep ---------- */
 function openR(r){
   cur=r;por=2;
-  $("sheet").innerHTML=`<div class="shero ${img(r)?"has":""}" style="background:${r.c}"><span class="emo">${r.e}</span>${ph(r)}
+  $("sheet").innerHTML=`<div class="shero ${img(r)?"has":""}" style="background:${r.c}"><span class="emo">${ART(r)}</span>${ph(r)}
     <button class="sbtn" id="back" style="left:16px" aria-label="Kembali">←</button>
     ${r.comm?"":`<button class="sbtn" id="sfav" style="right:16px" aria-label="Favorit">${HEART(favs.has(r.n))}</button>`}</div>
   <div class="sbody"><div class="in">
     <div><span style="font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tang)">${r.k}${r.d?" · "+r.d:""}</span>
       <h2>${r.n}</h2>${r.comm?`<div class="by">Resep dari <b>${r.comm.author}</b></div>`:""}
       <div class="tags">${r.L.map(l=>`<span>${l}</span>`).join("")}${[...tagsX(r)].filter(x=>["Tanpa kompor","Rice cooker","Vegetarian","Tidak pedas"].includes(x)&&!r.L.includes(x)).map(l=>`<span class="t2">${l}</span>`).join("")}${done[r.n]?`<span style="background:var(--accent);color:#fff">✓ Dimasak ${done[r.n]}</span>`:""}</div>
-      <div class="stats"><div><b>${r.t}</b><span>menit</span></div><div><b>${r.b.length}</b><span>bahan</span></div><div><b>${r.s.length}</b><span>langkah</span></div></div>${(()=>{const e=est(r);return `<div class="est"><span>💸 ± ${rp(e.rp/2)} <small>/ porsi</small></span><span>🔥 ± ${e.kk/2|0} kkal <small>/ porsi</small></span></div><div class="estn">Perkiraan kasar harga pasar & kalori, bisa beda di tempatmu.</div>`})()}</div>
+      <div class="stats"><div><b>${r.t}</b><span>menit</span></div><div><b>${r.b.length}</b><span>bahan</span></div><div><b>${r.s.length}</b><span>langkah</span></div></div>${(()=>{const e=est(r);return `<div class="est"><span><svg class=i aria-hidden=true><use href=#i-wallet /></svg> ± ${rp(e.rp/2)} <small>/ porsi</small></span><span><svg class=i aria-hidden=true><use href=#i-flame /></svg> ± ${e.kk/2|0} kkal <small>/ porsi</small></span></div><div class="estn">Perkiraan kasar harga pasar & kalori, bisa beda di tempatmu.</div>`})()}</div>
     <div class="row"><button class="btn org" id="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Mulai masak</button></div>
-    ${r.comm?`<div class="row"><button class="btn sec ${liked.has(r.comm.id)?"on":""}" id="likeB">♥ <span id="likeN">${r.comm.likes}</span> suka</button>${r.comm.mine?`<button class="btn sec" id="cDel" style="color:var(--red)">Hapus dari Komunitas</button>`:`<button class="btn sec" id="cRep">Laporkan</button>`}</div>`:""}
+    ${r.comm?`<div class="row"><button class="btn sec ${liked.has(r.comm.id)?"on":""}" id="likeB"><svg class=i aria-hidden=true><use href=#i-heart /></svg> <span id="likeN">${r.comm.likes}</span> suka</button>${r.comm.mine?`<button class="btn sec" id="cDel" style="color:var(--red)">Hapus dari Komunitas</button>`:`<button class="btn sec" id="cRep">Laporkan</button>`}</div>`:""}
     <section class="sec"><h4>Bahan <span class="porsi" id="porsi">${[1,2,4].map(p=>`<button data-p="${p}" aria-pressed="${p===por}">${p} porsi</button>`).join("")}</span></h4>
       <div class="ings" id="ings"></div>
       <div class="row" style="margin-top:12px"><button class="btn sec" id="toShop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Tambah ke daftar belanja</button></div></section>
     ${(()=>{const L=subsOf(r);return L.length?`<section class="sec"><h4>Tidak punya bahannya?</h4><div class="subs">${L.map(([a,b])=>`<div><b>${a}</b><span>→ ${b}</span></div>`).join("")}</div></section>`:""})()}
-    <section class="sec"><h4>Cara memasak</h4><div class="steps">${r.s.map((x,i)=>{const m=mins(x);return `<div class="st"><div class="n">${i+1}</div><div class="tx">${x}${m?`<span class="tm">⏱ Timer ${m} menit tersedia di mode masak</span>`:""}</div></div>`}).join("")}</div></section>
+    <section class="sec"><h4>Cara memasak</h4><div class="steps">${r.s.map((x,i)=>{const m=mins(x);return `<div class="st"><div class="n">${i+1}</div><div class="tx">${x}${m?`<span class="tm"><svg class=i aria-hidden=true><use href=#i-clock /></svg> Timer ${m} menit tersedia di mode masak</span>`:""}</div></div>`}).join("")}</div></section>
     ${r.tip?`<div class="tip"><b>TIPS</b><div>${r.tip}</div></div>`:""}
     ${rkey(r)?`<section class="sec" id="revSec"><h4>Ulasan & hasil masakan <span id="revAvg" class="ravg"></span></h4><div id="revSnap" class="snaps"></div><div id="revForm"></div><div id="revList" class="revs"><div class="skel">Memuat ulasan…</div></div></section>`:""}
     <section class="sec"><h4>Catatanku</h4><textarea class="note" id="note" placeholder="Mis. garamnya kurangi sedikit, cabai tambah 2…">${esc(notes[r.n]||"")}</textarea></section>
-    ${r.tt?`<section class="sec"><h4>Video TikTok</h4>${/^\d+$/.test(r.tt)?`<div class="ttbox"><button class="ttplay" onclick="this.parentNode.innerHTML='<iframe src=&quot;https://www.tiktok.com/embed/v2/${r.tt}?autoplay=1&quot; allow=&quot;autoplay; encrypted-media; fullscreen; clipboard-write&quot; allowfullscreen></iframe>'" style="background-image:url(${img(r)||""})" aria-label="Putar video TikTok"><span>♪ ▶</span></button></div>`:""}<a class="ytbtn" style="margin-top:10px" href="${/^\d+$/.test(r.tt)?"https://www.tiktok.com/video/"+r.tt:r.tt}" target="_blank" rel="noopener"><span class="yplay" style="background:#111">♪</span><span><b>${/^\d+$/.test(r.tt)?"Buka di aplikasi TikTok":"Tonton di TikTok"}</b><small>${/^\d+$/.test(r.tt)?"Kalau video tidak bisa diputar di sini":"Video dibuka di aplikasi TikTok"}</small></span><span aria-hidden="true">↗</span></a></section>`:""}
-    ${!r.v&&!r.tt&&!r.own?`<section class="sec"><h4>Cari videonya</h4><a class="ytbtn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("resep "+r.n)}"><span class="yplay">▶</span><span><b>Video di YouTube</b><small>Cari video resep ini di YouTube</small></span><span aria-hidden="true">↗</span></a><a class="ytbtn" style="margin-top:10px" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${encodeURIComponent("resep "+r.n)}"><span class="yplay" style="background:#111">♪</span><span><b>Video di TikTok</b><small>Cari video resep ini di TikTok</small></span><span aria-hidden="true">↗</span></a></section>`:""}
-    ${r.v?`<section class="sec"><h4>Tonton videonya</h4><div class="vbox"><button class="vplay" onclick="this.parentNode.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/${r.v}?autoplay=1&amp;rel=0&amp;playsinline=1&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; fullscreen&quot; allowfullscreen></iframe>'" style="background-image:url(${img(r)||""})" aria-label="Putar video"><span>▶</span></button></div><a class="ytbtn" style="margin-top:10px" href="https://www.youtube.com/watch?v=${r.v}" target="_blank" rel="noopener"><span class="yplay"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span><b>Video tidak bisa diputar?</b><small>Buka di aplikasi YouTube</small></span><span aria-hidden="true">↗</span></a><a class="ytbtn" style="margin-top:10px" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${encodeURIComponent("resep "+r.n)}"><span class="yplay" style="background:#111">♪</span><span><b>Video versi TikTok</b><small>Cari video resep ini di TikTok</small></span><span aria-hidden="true">↗</span></a></section>`:""}
+    ${r.tt?`<section class="sec"><h4>Video TikTok</h4>${/^\d+$/.test(r.tt)?`<div class="ttbox"><button class="ttplay" onclick="this.parentNode.innerHTML='<iframe src=&quot;https://www.tiktok.com/embed/v2/${r.tt}?autoplay=1&quot; allow=&quot;autoplay; encrypted-media; fullscreen; clipboard-write&quot; allowfullscreen></iframe>'" style="background-image:url(${img(r)||""})" aria-label="Putar video TikTok"><span><svg class=i aria-hidden=true><use href=#i-play /></svg></span></button></div>`:""}<a class="ytbtn" style="margin-top:10px" href="${/^\d+$/.test(r.tt)?"https://www.tiktok.com/video/"+r.tt:r.tt}" target="_blank" rel="noopener"><span class="yplay" style="background:#111"><svg class=i aria-hidden=true><use href=#i-play /></svg></span><span><b>${/^\d+$/.test(r.tt)?"Buka di aplikasi TikTok":"Tonton di TikTok"}</b><small>${/^\d+$/.test(r.tt)?"Kalau video tidak bisa diputar di sini":"Video dibuka di aplikasi TikTok"}</small></span><span aria-hidden="true">↗</span></a></section>`:""}
+    ${!r.v&&!r.tt&&!r.own?`<section class="sec"><h4>Cari videonya</h4><a class="ytbtn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("resep "+r.n)}"><span class="yplay">▶</span><span><b>Video di YouTube</b><small>Cari video resep ini di YouTube</small></span><span aria-hidden="true">↗</span></a><a class="ytbtn" style="margin-top:10px" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${encodeURIComponent("resep "+r.n)}"><span class="yplay" style="background:#111"><svg class=i aria-hidden=true><use href=#i-play /></svg></span><span><b>Video di TikTok</b><small>Cari video resep ini di TikTok</small></span><span aria-hidden="true">↗</span></a></section>`:""}
+    ${r.v?`<section class="sec"><h4>Tonton videonya</h4><div class="vbox"><button class="vplay" onclick="this.parentNode.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/${r.v}?autoplay=1&amp;rel=0&amp;playsinline=1&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; fullscreen&quot; allowfullscreen></iframe>'" style="background-image:url(${img(r)||""})" aria-label="Putar video"><span>▶</span></button></div><a class="ytbtn" style="margin-top:10px" href="https://www.youtube.com/watch?v=${r.v}" target="_blank" rel="noopener"><span class="yplay"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span><b>Video tidak bisa diputar?</b><small>Buka di aplikasi YouTube</small></span><span aria-hidden="true">↗</span></a><a class="ytbtn" style="margin-top:10px" target="_blank" rel="noopener" href="https://www.tiktok.com/search?q=${encodeURIComponent("resep "+r.n)}"><span class="yplay" style="background:#111"><svg class=i aria-hidden=true><use href=#i-play /></svg></span><span><b>Video versi TikTok</b><small>Cari video resep ini di TikTok</small></span><span aria-hidden="true">↗</span></a></section>`:""}
     <div class="row"><button class="btn ${done[r.n]?"sec":"pri"}" id="mark">${done[r.n]?"✓ Sudah pernah dimasak":"Tandai sudah dimasak"}</button>
       <button class="btn wa" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Bagikan</button></div>
-    <div class="row"><button class="btn sec" id="fdB">📁 Simpan ke folder</button><button class="btn sec" id="prR">🖨 Cetak / PDF</button></div><div id="fdBox" class="fdbox" hidden></div>
+    <div class="row"><button class="btn sec" id="fdB"><svg class=i aria-hidden=true><use href=#i-folder-plus /></svg> Simpan ke folder</button><button class="btn sec" id="prR"><svg class=i aria-hidden=true><use href=#i-printer /></svg> Cetak / PDF</button></div><div id="fdBox" class="fdbox" hidden></div>
     ${r.own?`<div class="row"><button class="btn org" id="upR">${(mine.find(m=>m.id===r.id)||{}).cid?"Perbarui di Komunitas":"Bagikan ke Komunitas"}</button></div><div class="tip" id="needLogin" hidden><b>LOGIN</b><div>Untuk membagikan resep ke Komunitas, masuk dulu dengan akun Google. Resepmu akan langsung diunggah setelah masuk.<div style="margin-top:12px"><button class="btn gbtn" id="gBtn">${GICON}Masuk dengan Google</button></div></div></div><form class="addrow" id="upBox" hidden><input id="upName" maxlength="40" placeholder="Nama tampilanmu, mis. Bunda Rina" autocomplete="off" aria-label="Nama tampilan"><button class="btn org" type="submit">Unggah</button></form><div class="row"><button class="btn sec" id="edR">Edit resep</button><button class="btn sec" id="delR" style="color:var(--red)">Hapus resep</button></div>`:""}
   </div></div>`;
   drawIngs();
@@ -1001,9 +1043,9 @@ function shareMsg(r){return `Resep ${r.n} 🍳 cuma ${r.t} menit, bahannya gampa
 function openShare(r){let d=$("shareBox");if(!d){d=document.createElement("div");d.id="shareBox";d.className="shbg";document.body.appendChild(d)}
   const L=rLink(r),M=shareMsg(r),e=encodeURIComponent;
   const it=[["WhatsApp","#25D366","wa",waLink(recipeText(r)+"\n\n"+L)],["Facebook","#1877F2","fb","https://www.facebook.com/sharer/sharer.php?u="+e(L)],["Instagram","linear-gradient(45deg,#f9a825,#e1306c,#833ab4)","ig",""],["TikTok","#111","tt",""],["X","#000","x","https://twitter.com/intent/tweet?text="+e(M)+"&url="+e(L)],["Telegram","#229ED9","tg","https://t.me/share/url?url="+e(L)+"&text="+e(M)],["Threads","#000","th","https://www.threads.net/intent/post?text="+e(M+" "+L)],["Pinterest","#E60023","pin","https://pinterest.com/pin/create/button/?url="+e(L)+"&description="+e(M)+(img(r)?"&media="+e(img(r)):"")],["Email","#5f6f64","em","mailto:?subject="+e("Resep "+r.n)+"&body="+e(recipeText(r)+"\n\n"+L)],["Salin link","#0f3b26","cp",""],["Lainnya","#ff7a1a","more",""]];
-  d.innerHTML=`<div class="shp"><div class="shh"><b>Bagikan resep</b><button class="x" id="shX">✕</button></div>
-   <div class="shg">${it.map(([n,c,k,u])=>u?`<a href="${u}" target="_blank" rel="noopener" data-k="${k}"><i style="background:${c}">${n[0]}</i>${n}</a>`:`<button data-k="${k}"><i style="background:${c}">${k==="cp"?"🔗":k==="more"?"⋯":n[0]}</i>${n}</button>`).join("")}</div>
-   <button class="btn org" id="shImg" style="margin-top:14px">🖼 Simpan gambar resep (untuk Story / Reels)</button>
+  d.innerHTML=`<div class="shp"><div class="shh"><b>Bagikan resep</b><button class="x" id="shX"><svg class=i aria-hidden=true><use href=#i-x /></svg></button></div>
+   <div class="shg">${it.map(([n,c,k,u])=>u?`<a href="${u}" target="_blank" rel="noopener" data-k="${k}"><i style="background:${c}">${n[0]}</i>${n}</a>`:`<button data-k="${k}"><i style="background:${c}">${k==="cp"?"<svg class=i aria-hidden=true><use href=#i-link /></svg>":k==="more"?"⋯":n[0]}</i>${n}</button>`).join("")}</div>
+   <button class="btn org" id="shImg" style="margin-top:14px"><svg class=i aria-hidden=true><use href=#i-image /></svg> Simpan gambar resep (untuk Story / Reels)</button>
    <small style="display:block;color:var(--muted);margin-top:8px;text-align:center">Instagram & TikTok: gambar resep disimpan dan teksnya disalin, lalu tinggal tempel.</small></div>`;
   d.classList.add("on");
   d.onclick=ev=>{if(ev.target===d)d.classList.remove("on")};$("shX").onclick=()=>d.classList.remove("on");
@@ -1042,18 +1084,19 @@ let tts=false;try{tts=!!JSON.parse(localStorage.getItem("ms-tts"))}catch(e){}
 let ck={r:null,i:0},timer={end:0,left:0,run:false,tick:null},wl=null;
 async function wake(){try{if("wakeLock" in navigator){wl=await navigator.wakeLock.request("screen")}}catch(e){wl=null}}
 document.addEventListener("visibilitychange",()=>{if(!$("cook").hidden&&document.visibilityState==="visible")wake()});
-function cook(r){ck={r,i:0};$("cook").hidden=false;wake();history.pushState({c:1},"");drawCook()}
+function cook(r){const sv=store.get("ckp",null);let i=0;if(sv&&sv.n===r.n&&sv.i>0&&sv.i<r.s.length&&Date.now()-sv.t<6*36e5)i=sv.i;ck={r,i};$("cook").hidden=false;wake();history.pushState({c:1},"");drawCook();if(i>0)toast("Dilanjutkan dari langkah "+(i+1)+". Ketuk Sebelumnya untuk mengulang.")}
 function closeCook(fromPop){if($("cook").hidden)return;try{speechSynthesis.cancel()}catch(e){}clearInterval(autoT);spoken="";stopMic();$("cook").hidden=true;stopTimer();try{wl&&wl.release()}catch(e){}wl=null;if(fromPop!==true){skipPop=true;history.back()}}
 function drawCook(){
   const {r,i}=ck,n=r.s.length,fin=i>=n,m=fin?0:mins(r.s[i]);
-  $("cook").innerHTML=`<div class="ctop"><button class="x" id="cx" aria-label="Keluar">✕</button><div class="nm">${r.n}</div></div>
+  store.set("ckp",fin?null:{n:r.n,i,t:Date.now()});
+  $("cook").innerHTML=`<div class="ctop"><button class="x" id="cx" aria-label="Keluar"><svg class=i aria-hidden=true><use href=#i-x /></svg></button><div class="nm">${r.n}</div></div>
   <div class="prog">${r.s.map((_,j)=>`<i class="${j<=i&&!fin||fin?"d":""}"></i>`).join("")}</div>
-  <div class="cmain">${fin?`<div class="cnum">SELESAI</div><div class="ctext">Masakanmu sudah jadi. Selamat makan! 🎉</div>
+  <div class="cmain">${fin?`<div class="cnum">SELESAI</div><div class="ctext">Masakanmu sudah jadi. Selamat makan!</div>
      <div class="row"><button class="btn org" id="cdone">${done[r.n]?"✓ Sudah tercatat":"Tandai sudah dimasak"}</button></div>`
    :`<div class="cnum">LANGKAH ${i+1} DARI ${n}</div><div class="ctext">${r.s[i]}</div>
      ${m||timer.run||timer.left?`<div class="timer" id="tbox"><div class="clock" id="clock">${clk(timer.run||timer.left?timer.left:m*60)}</div>
        <button class="btn org" id="tgo">${timer.run?"Jeda":timer.left?"Lanjut":"Mulai timer "+m+" menit"}</button>${timer.run||timer.left?`<button class="btn sec" id="treset">Ulang</button>`:""}</div>`:""}`}
-   ${fin?"":`<div>${SR?`<button class="speak" id="mic">${listening?"🎙 Mendengarkan… (ketuk untuk berhenti)":"🎙 Perintah suara"}</button> `:""}<button class="speak" id="spk">${tts?"🔊 Bacakan otomatis: AKTIF":"🔈 Bacakan langkah"}</button>${tts?` <button class="speak" id="jd">Jeda ${jeda} dtk</button> <button class="speak" id="hold">⏸ Tahan</button><div id="auto" style="margin-top:10px;font-weight:700;opacity:.85">${m?"Timer jalan otomatis setelah dibacakan":"Dibacakan…"}</div>`:""}</div>`}<div class="wake">${wl?"Layar tetap menyala selama mode masak":"Ketuk layar sesekali agar HP tidak terkunci"}</div></div>
+   ${fin?"":`<div>${SR?`<button class="speak" id="mic">${listening?"<svg class=i aria-hidden=true><use href=#i-mic /></svg> Mendengarkan… (ketuk untuk berhenti)":"<svg class=i aria-hidden=true><use href=#i-mic /></svg> Perintah suara"}</button> `:""}<button class="speak" id="spk">${tts?"<svg class=i aria-hidden=true><use href=#i-volume-2 /></svg> Bacakan otomatis: AKTIF":"<svg class=i aria-hidden=true><use href=#i-volume-2 /></svg> Bacakan langkah"}</button>${tts?` <button class="speak" id="jd">Jeda ${jeda} dtk</button> <button class="speak" id="hold"><svg class=i aria-hidden=true><use href=#i-pause /></svg> Tahan</button><div id="auto" style="margin-top:10px;font-weight:700;opacity:.85">${m?"Timer jalan otomatis setelah dibacakan":"Dibacakan…"}</div>`:""}</div>`}<div class="wake">${wl?"Layar tetap menyala selama mode masak":"Ketuk layar sesekali agar HP tidak terkunci"}</div></div>
   <div class="cnav"><button class="prev" id="cp" ${i===0?"disabled":""}>← Sebelumnya</button>${fin?`<button class="next" id="cend">Tutup</button>`:`<button class="next" id="cn">${i===n-1?"Selesai ✓":"Berikutnya →"}</button>`}</div>`;
   if($("spk"))$("spk").onclick=()=>{tts=!tts;spoken="";store.set("tts",tts);if(!tts)speechSynthesis.cancel();drawCook()};
   if($("mic"))$("mic").onclick=()=>{listening?stopMic():startMic();drawCook()};
@@ -1082,7 +1125,7 @@ function startTimer(sec){timer.end=Date.now()+sec*1000;timer.run=true;timer.left
 function pauseTimer(){timer.run=false;clearInterval(timer.tick)}
 function stopTimer(){timer={end:0,left:0,run:false,tick:clearInterval(timer.tick)}}
 function tickT(){timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));const c=$("clock");if(c)c.textContent=clk(timer.left);
-  if(timer.left<=0){clearInterval(timer.tick);timer.run=false;timer.left=0;beep();try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}toast("⏰ Waktunya habis! Lanjut ke langkah berikutnya");const b=$("tbox");if(b)b.classList.add("ring");setTimeout(()=>{if(!$("cook").hidden){stopTimer();if(tts&&!held&&ck.i<ck.r.s.length)ck.i++;drawCook()}},tts?jeda*1000+3000:6000)}}
+  if(timer.left<=0){clearInterval(timer.tick);timer.run=false;timer.left=0;beep();try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}toast("<svg class=i aria-hidden=true><use href=#i-alarm-clock /></svg> Waktunya habis! Lanjut ke langkah berikutnya");const b=$("tbox");if(b)b.classList.add("ring");setTimeout(()=>{if(!$("cook").hidden){stopTimer();if(tts&&!held&&ck.i<ck.r.s.length)ck.i++;drawCook()}},tts?jeda*1000+3000:6000)}}
 let actx=null;function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
 function beep(){try{unlockAudio();[0,.45,.9].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.001,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.4,actx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.35);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.4)})}catch(e){}}
 
@@ -1096,7 +1139,7 @@ function drawShop(){
   const groups={};shop.forEach(s=>(groups[s.f||"Lainnya"]=groups[s.f||"Lainnya"]||[]).push(s));
   const dn=shop.filter(s=>s.d).length;
   $("sProg").textContent=shop.length?`${dn} dari ${shop.length} sudah dibeli`:"";
-  $("sList").innerHTML=shop.length?`<div class="slist">${Object.entries(groups).map(([g,l])=>`<div class="sgrp">${esc(g)}</div>${l.map(s=>`<div class="sitem"><label><input class="ck" type="checkbox" data-id="${s.id}" ${s.d?"checked":""}><span>${esc(s.t)}</span></label><button class="del" data-del="${s.id}" aria-label="Hapus">✕</button></div>`).join("")}`).join("")}</div>`
+  $("sList").innerHTML=shop.length?`<div class="slist">${Object.entries(groups).map(([g,l])=>`<div class="sgrp">${esc(g)}</div>${l.map(s=>`<div class="sitem"><label><input class="ck" type="checkbox" data-id="${s.id}" ${s.d?"checked":""}><span>${esc(s.t)}</span></label><button class="del" data-del="${s.id}" aria-label="Hapus"><svg class=i aria-hidden=true><use href=#i-x /></svg></button></div>`).join("")}`).join("")}</div>`
     :`<div class="empty" style="background:var(--surface);border-radius:22px;box-shadow:var(--sh)"><b>Daftar belanja masih kosong</b>Buka resep, lalu ketuk "Tambah ke daftar belanja". Bisa juga dari Menu Seminggu.</div>`;
   $("sActs").hidden=!shop.length;
   $("sList").querySelectorAll("input[data-id]").forEach(c=>c.onchange=()=>{const s=shop.find(x=>String(x.id)===c.dataset.id);s.d=c.checked;saveShop()});
@@ -1114,12 +1157,12 @@ let VEG,LAUK;function pools(){VEG=R.filter(r=>r.k==="Tumis"||r.k==="Sop");LAUK=R
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function makePlan(){const v=shuf(VEG),l=shuf(LAUK);plan=DAYS.map((d,i)=>({d,a:v[i%v.length].n,b:l[i%l.length].n}));store.set("plan",plan)}
 function reroll(i){const used=new Set(plan.flatMap(p=>[p.a,p.b]));const v=shuf(VEG).find(r=>!used.has(r.n))||shuf(VEG)[0],l=shuf(LAUK).find(r=>!used.has(r.n))||shuf(LAUK)[0];plan[i]={...plan[i],a:v.n,b:l.n};store.set("plan",plan);drawPlan()}
-function mini(r,lab){return `<button class="mini" data-n="${esc(r.n)}"><span class="th has" style="background:${r.c}">${r.e}${img(r)?`<img src="${img(r)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span><span style="min-width:0"><span>${lab}</span><strong>${r.n}</strong><em>${r.t} menit</em></span></button>`}
+function mini(r,lab){return `<button class="mini" data-n="${esc(r.n)}"><span class="th has" style="background:${r.c}">${ART(r)}${img(r)?`<img src="${img(r)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span><span style="min-width:0"><span>${lab}</span><strong>${r.n}</strong><em>${r.t} menit</em></span></button>`}
 function drawPlan(){
   if(!plan||plan.some(p=>!byName(p.a)||!byName(p.b)))makePlan();
   const today=(new Date().getDay()+6)%7;
   $("days").innerHTML=plan.map((p,i)=>`<div class="day" ${i===today?'style="box-shadow:0 0 0 2px var(--tang),var(--sh)"':""}><header><b>${p.d}${i===today?' <small style="font-family:var(--body);font-size:.72rem;color:var(--tang);font-weight:800">HARI INI</small>':""}</b><button data-rr="${i}">↻ Acak</button></header>${mini(byName(p.a),"Sayur")}${mini(byName(p.b),"Lauk")}</div>`).join("");
-  {const tot=plan.reduce((a,p)=>a+(byName(p.a)?est(byName(p.a)).rp:0)+(byName(p.b)?est(byName(p.b)).rp:0),0);$("wtot").innerHTML=`<span>💸 Perkiraan belanja seminggu</span><b>± ${rp(tot)}</b><small>untuk 2 porsi per hari</small>`}
+  {const tot=plan.reduce((a,p)=>a+(byName(p.a)?est(byName(p.a)).rp:0)+(byName(p.b)?est(byName(p.b)).rp:0),0);$("wtot").innerHTML=`<span><svg class=i aria-hidden=true><use href=#i-wallet /></svg> Perkiraan belanja seminggu</span><b>± ${rp(tot)}</b><small>untuk 2 porsi per hari</small>`}
   $("days").querySelectorAll(".mini").forEach(b=>b.onclick=()=>openR(byName(b.dataset.n)));
   $("days").querySelectorAll("[data-rr]").forEach(b=>b.onclick=()=>reroll(+b.dataset.rr));
 }
@@ -1128,9 +1171,9 @@ $("pShop").onclick=()=>{const before=shop.length;plan.forEach(p=>[p.a,p.b].forEa
 
 /* ---------- Koleksi ---------- */
 function drawSaved(){
-  {const w=typeof weekNo==="function"?weekNo(Date.now()):0,dl=store.get("dlog",[]),wk=new Set(dl.filter(x=>weekNo(x.ts)===w).map(x=>x.n)).size;$("mystat").innerHTML=`<div><b>${Object.keys(done).length}</b><span>menu pernah dimasak</span></div><div><b>${wk}</b><span>dimasak minggu ini</span></div><div><b>${favs.size}</b><span>favorit</span></div><div><b>🏅 ${store.get("badges",[]).length}</b><span>lencana</span></div>`}
-  $("fold").hidden=seg!=="fold";if(seg==="fold"){const F=store.get("folders",{}),names=Object.keys(F);if(!curF||!F[curF])curF=names[0]||"";$("fold").innerHTML=names.map(n=>`<button class="lchip" data-fd="${esc(n)}" aria-pressed="${n===curF}">📁 ${esc(n)} (${F[n].length})</button>`).join("")+(curF?`<button class="lchip" id="fDel" style="color:var(--red)">Hapus folder ini</button>`:"");$("fold").querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{curF=b.dataset.fd;drawSaved()});if($("fDel")){let z=0;$("fDel").onclick=()=>{if(Date.now()-z>3000){z=Date.now();$("fDel").textContent="Ketuk lagi untuk menghapus";return}delete F[curF];store.set("folders",F);curF="";drawSaved()}}
-    const l=curF?(F[curF]||[]).map(byName).filter(Boolean):[];$("sgrid").innerHTML=l.length?l.map(r=>card(r,false)).join(""):`<div class="empty"><b>${names.length?"Folder ini masih kosong":"Belum ada folder"}</b>Buka resep, lalu ketuk <b style="display:inline;font-size:inherit">📁 Simpan ke folder</b> untuk membuat folder seperti "Bekal anak" atau "Menu tamu".</div>`;bindCards($("sgrid"));return}
+  {const w=typeof weekNo==="function"?weekNo(Date.now()):0,dl=store.get("dlog",[]),wk=new Set(dl.filter(x=>weekNo(x.ts)===w).map(x=>x.n)).size;$("mystat").innerHTML=`<div><b>${Object.keys(done).length}</b><span>menu pernah dimasak</span></div><div><b>${wk}</b><span>dimasak minggu ini</span></div><div><b>${favs.size}</b><span>favorit</span></div><div><b><svg class=i aria-hidden=true><use href=#i-medal /></svg> ${store.get("badges",[]).length}</b><span>lencana</span></div>`}
+  $("fold").hidden=seg!=="fold";if(seg==="fold"){const F=store.get("folders",{}),names=Object.keys(F);if(!curF||!F[curF])curF=names[0]||"";$("fold").innerHTML=names.map(n=>`<button class="lchip" data-fd="${esc(n)}" aria-pressed="${n===curF}"><svg class=i aria-hidden=true><use href=#i-folder-plus /></svg> ${esc(n)} (${F[n].length})</button>`).join("")+(curF?`<button class="lchip" id="fDel" style="color:var(--red)">Hapus folder ini</button>`:"");$("fold").querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{curF=b.dataset.fd;drawSaved()});if($("fDel")){let z=0;$("fDel").onclick=()=>{if(Date.now()-z>3000){z=Date.now();$("fDel").textContent="Ketuk lagi untuk menghapus";return}delete F[curF];store.set("folders",F);curF="";drawSaved()}}
+    const l=curF?(F[curF]||[]).map(byName).filter(Boolean):[];$("sgrid").innerHTML=l.length?l.map(r=>card(r,false)).join(""):`<div class="empty"><b>${names.length?"Folder ini masih kosong":"Belum ada folder"}</b>Buka resep, lalu ketuk <b style="display:inline;font-size:inherit"><svg class=i aria-hidden=true><use href=#i-folder-plus /></svg> Simpan ke folder</b> untuk membuat folder seperti "Bekal anak" atau "Menu tamu".</div>`;bindCards($("sgrid"));return}
   const l=seg==="fav"?R.filter(r=>favs.has(r.n)):seg==="mine"?R.filter(r=>r.own):R.filter(r=>done[r.n]);
   $("sgrid").innerHTML=l.length?l.map(r=>card(r,false)).join(""):`<div class="empty"><b>${seg==="fav"?"Belum ada favorit":seg==="mine"?"Belum ada resep buatanmu":"Belum ada riwayat"}</b>${seg==="mine"?"Ketuk tombol Buat resep sendiri di atas untuk menyimpan resep andalanmu.":seg==="fav"?"Ketuk ikon hati di resep yang kamu suka.":"Setelah memasak, ketuk \"Tandai sudah dimasak\" di halaman resep."}</div>`;
   bindCards($("sgrid"));
@@ -1147,9 +1190,9 @@ function loadMine(){for(let k=R.length-1;k>=0;k--)if(R[k].own)R.splice(k,1);
 let edPhoto=null,edId=null;
 function editor(r){
   edId=r?r.id:null;edPhoto=r&&r.p?r.p:null;
-  $("ed").innerHTML=`<header class="phead"><div class="in edhead"><button class="sbtn" id="edX" aria-label="Tutup">✕</button><h1 style="font-size:1.6rem">${r?"Edit resep":"Buat resep sendiri"}</h1></div></header>
+  $("ed").innerHTML=`<header class="phead"><div class="in edhead"><button class="sbtn" id="edX" aria-label="Tutup"><svg class=i aria-hidden=true><use href=#i-x /></svg></button><h1 style="font-size:1.6rem">${r?"Edit resep":"Buat resep sendiri"}</h1></div></header>
   <form class="in form" id="edF" novalidate>
-    <label class="photoIn" id="phBox">${edPhoto?`<img src="${edPhoto}" alt="">`:`<span>📷 Ketuk untuk menambah foto masakan<br><small style="font-weight:600">opsional</small></span>`}<input type="file" id="edP" accept="image/*" hidden></label>
+    <label class="photoIn" id="phBox">${edPhoto?`<img src="${edPhoto}" alt="">`:`<span><svg class=i aria-hidden=true><use href=#i-camera /></svg> Ketuk untuk menambah foto masakan<br><small style="font-weight:600">opsional</small></span>`}<input type="file" id="edP" accept="image/*" hidden></label>
     <div class="fld"><label for="edN">Nama masakan</label><input id="edN" maxlength="60" value="${r?esc(r.n):""}" placeholder="Mis. Tumis Jamur Pedas" autocomplete="off"></div>
     <div class="two"><div class="fld"><label for="edK">Kategori</label><select id="edK">${KATS.map(k=>`<option ${r&&r.k===k?"selected":""}>${k}</option>`).join("")}</select></div>
     <div class="fld"><label for="edT">Lama masak (menit)</label><input id="edT" type="number" inputmode="numeric" min="1" max="600" value="${r?r.t:15}"></div></div>
@@ -1241,11 +1284,11 @@ async function loadComm(reset){if(C.busy)return;C.busy=true;if(reset){C.list=[];
   }catch(e){C.err=e.message||"error"}
   C.busy=false;C.loaded=true;drawComm()}
 function commCard(r,i){return `<div class="card" tabindex="0" role="button" data-ci="${i}">
-  <div class="art ${img(r)?"has":""}" style="background:${r.c}"><span class="emo">${r.e}</span>${ph(r)}<span class="time">⏱ ${r.t} mnt</span></div>
-  <div class="cbody"><span class="k">${r.k}</span><h3>${r.n}</h3><span class="sub">oleh ${r.comm.author}</span><span class="likes ${liked.has(r.comm.id)?"on":""}">♥ ${r.comm.likes} suka</span></div></div>`}
+  <div class="art ${img(r)?"has":""}" style="background:${r.c}"><span class="emo">${ART(r)}</span>${ph(r)}<span class="time"><svg class=i aria-hidden=true><use href=#i-clock /></svg> ${r.t} mnt</span></div>
+  <div class="cbody"><span class="k">${r.k}</span><h3>${r.n}</h3><span class="sub">oleh ${r.comm.author}</span><span class="likes ${liked.has(r.comm.id)?"on":""}"><svg class=i aria-hidden=true><use href=#i-heart /></svg> ${r.comm.likes} suka</span></div></div>`}
 function drawComm(){
   const g=$("cgrid");
-  if(C.mode==="mine"&&C.list.length){const tot=C.list.reduce((a,r)=>a+r.comm.likes,0);$("cStat").innerHTML=`<div class="stats" style="grid-template-columns:1fr 1fr;margin:0"><div><b>${C.list.length}${C.end?"":"+"}</b><span>resep dibagikan</span></div><div><b>♥ ${tot}</b><span>total suka</span></div></div>`}else $("cStat").innerHTML="";
+  if(C.mode==="mine"&&C.list.length){const tot=C.list.reduce((a,r)=>a+r.comm.likes,0);$("cStat").innerHTML=`<div class="stats" style="grid-template-columns:1fr 1fr;margin:0"><div><b>${C.list.length}${C.end?"":"+"}</b><span>resep dibagikan</span></div><div><b><svg class=i aria-hidden=true><use href=#i-heart /></svg> ${tot}</b><span>total suka</span></div></div>`}else $("cStat").innerHTML="";
   if(C.busy&&!C.list.length){g.innerHTML=`<div class="skel">Memuat resep komunitas…</div>`;$("cMore").hidden=true;return}
   if(C.err==="login"){g.innerHTML=`<div class="empty"><b>Masuk untuk melihat resepmu</b>Resep yang kamu bagikan dan jumlah like-nya tampil di sini setelah kamu masuk dengan Google.</div>`;$("cMore").hidden=true;return}
   if(C.err&&!C.list.length){g.innerHTML=`<div class="empty"><b>Tidak bisa terhubung</b>Periksa koneksi internet, lalu coba lagi.<div style="margin-top:14px"><button class="btn pri" id="cRetry">Coba lagi</button></div></div>`;$("cRetry").onclick=()=>loadComm(true);$("cMore").hidden=true;return}
@@ -1271,13 +1314,13 @@ async function uploadR(r,author){const m=mine.find(x=>x.id===r.id);if(!m)return;
   try{const body={author:author.slice(0,40),name:clean(m.n).slice(0,60),category:m.k,minutes:Math.min(600,Math.max(1,m.t)),ingredients:m.b.slice(0,40),steps:m.s.slice(0,40),tip:(m.tip||"").slice(0,300)||null,video:m.v||null,tiktok:m.tt||null,photo:await shrink(m.p)};
     let row=null;if(m.cid){const x=await api("recipes?id=eq."+m.cid,{method:"PATCH",body:JSON.stringify(body)});row=x&&x[0]}
     if(!row){const x=await api("recipes",{method:"POST",body:JSON.stringify(body)});row=x&&x[0]}
-    m.cid=row.id;saveMine();C.loaded=false;toast("Resepmu sudah tampil di Komunitas 🎉");b.textContent="Perbarui di Komunitas"}
+    m.cid=row.id;saveMine();C.loaded=false;toast("Resepmu sudah tampil di Komunitas");b.textContent="Perbarui di Komunitas"}
   catch(e){toast(/Batas/.test(e.message)?e.message:"Gagal mengunggah. Cek koneksi internet.");b.textContent=m.cid?"Perbarui di Komunitas":"Bagikan ke Komunitas"}
   b.disabled=false}
 
 /* ---------- Masukan & admin ---------- */
 function drawAcct2(){const a=$("acct2");if(!a)return;a.innerHTML=isGoogle()?"":`<div class="acct"><div class="who"><b>Masuk dengan Google</b><span>Untuk membagikan resep ke Komunitas.</span></div><button class="btn gbtn" id="lgIn2">${GICON}Masuk</button></div>`;if($("lgIn2"))$("lgIn2").onclick=()=>login()}
-const ADMIN="amonkpubg@gmail.com",APPV="32";
+const ADMIN="amonkpubg@gmail.com",APPV="34";
 let fbKind="Masalah";
 function drawKind(){$("fbKind").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===fbKind));
   $("fbMsg").placeholder=fbKind==="Masalah"?"Mis. video di resep Sop Ayam tidak bisa diputar di HP Samsung saya.":fbKind==="Saran"?"Mis. tambahkan kategori minuman dan resep es teh manis.":"Tulis pertanyaanmu di sini."}
@@ -1292,7 +1335,7 @@ $("fbForm").onsubmit=async e=>{e.preventDefault();const m=$("fbMsg").value.trim(
   const b=$("fbSend");b.disabled=true;b.textContent="Mengirim…";
   const where=$("sheet").classList.contains("on")&&cur?"Resep: "+cur.n:($("nav").querySelector('[aria-pressed="true"]')||{}).textContent||"";
   try{await api("feedback",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({kind:fbKind,message:m.slice(0,2000),contact:$("fbContact").value.trim().slice(0,100)||null,page:where.slice(0,100),device:(navigator.userAgent+" | v"+APPV).slice(0,300)})});
-    $("fbMsg").value="";closeFb();toast("Terima kasih! Masukanmu sudah terkirim 🙏")}
+    $("fbMsg").value="";closeFb();toast("Terima kasih! Masukanmu sudah terkirim")}
   catch(err){$("fbErr").textContent=/Batas/.test(err.message)?err.message:"Gagal mengirim. Periksa koneksi internet lalu coba lagi.";$("fbErr").hidden=false}
   b.disabled=false;b.textContent="Kirim"};
 function drawAdminBtn(){$("adminBtn").hidden=!(isGoogle()&&sess.email===ADMIN)}
@@ -1314,11 +1357,11 @@ async function loadStats(){const b=$("admStats");b.innerHTML=`<div class="skel">
   try{const s=await api("rpc/admin_stats",{method:"POST",body:"{}"});const mx=Math.max(1,...s.harian.map(x=>x.n)),mg=Math.max(1,...s.harian.map(x=>x.g||0));
     const T=(n,l)=>`<div class="stt"><b>${Number(n||0).toLocaleString("id-ID")}</b><span>${l}</span></div>`;
     const tg=d=>d?new Date(d).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"-";
-    b.innerHTML=`<h4 style="margin:0 0 8px">👤 Pengguna terdaftar (Google)</h4><div class="stg">${T(s.google,"Total yang daftar")}${T(s.daftar_hari_ini,"Daftar hari ini")}${T(s.google_baru_7,"Daftar 7 hari")}${T(s.login_hari_ini,"Login hari ini")}${T(s.login_7,"Login 7 hari")}${T(s.tanpa_login,"Tamu (tanpa login)")}</div>
-    <h4 style="margin:16px 0 8px">📱 Pengunjung</h4><div class="stg">${T(s.hari_ini,"Hari ini")}${T(s.minggu,"7 hari")}${T(s.bulan,"30 hari")}${T(s.total_hp,"Total HP")}</div>
+    b.innerHTML=`<h4 style="margin:0 0 8px"><svg class=i aria-hidden=true><use href=#i-user /></svg> Pengguna terdaftar (Google)</h4><div class="stg">${T(s.google,"Total yang daftar")}${T(s.daftar_hari_ini,"Daftar hari ini")}${T(s.google_baru_7,"Daftar 7 hari")}${T(s.login_hari_ini,"Login hari ini")}${T(s.login_7,"Login 7 hari")}${T(s.tanpa_login,"Tamu (tanpa login)")}</div>
+    <h4 style="margin:16px 0 8px"><svg class=i aria-hidden=true><use href=#i-smartphone /></svg> Pengunjung</h4><div class="stg">${T(s.hari_ini,"Hari ini")}${T(s.minggu,"7 hari")}${T(s.bulan,"30 hari")}${T(s.total_hp,"Total HP")}</div>
     <div class="sbar"><b>Pengunjung 14 hari terakhir</b><div class="sbars">${s.harian.map(x=>`<div title="${x.d}: ${x.n}"><i style="height:${Math.max(3,x.n/mx*100)}%"></i><span>${new Date(x.d+"T00:00").getDate()}</span></div>`).join("")}</div></div>
     <div class="sbar"><b>Pendaftar baru 14 hari terakhir</b><div class="sbars">${s.harian.map(x=>`<div title="${x.d}: ${x.g||0}"><i style="height:${Math.max(3,(x.g||0)/mg*100)}%;background:var(--accent)"></i><span>${new Date(x.d+"T00:00").getDate()}</span></div>`).join("")}</div></div>
-    <h4 style="margin:16px 0 8px">📚 Konten</h4><div class="stg">${T(s.resep,"Resep Komunitas")}${T(s.ulasan,"Ulasan")}${T(s.suka,"Suka")}${T(s.masukan_baru,"Masukan baru")}</div>
+    <h4 style="margin:16px 0 8px"><svg class=i aria-hidden=true><use href=#i-book-open /></svg> Konten</h4><div class="stg">${T(s.resep,"Resep Komunitas")}${T(s.ulasan,"Ulasan")}${T(s.suka,"Suka")}${T(s.masukan_baru,"Masukan baru")}</div>
     <h4 style="margin:16px 0 8px">🆕 Pendaftar terbaru</h4><div class="ulist">${(s.terbaru||[]).length?(s.terbaru).map(u=>`<div><b>${clean(u.nama)}</b><span>${clean(u.email)}</span><small>Daftar ${tg(u.created_at)} · Login terakhir ${tg(u.last_sign_in_at)}</small></div>`).join(""):`<div class="skel">Belum ada pendaftar.</div>`}</div>
     <small style="color:var(--muted)">Pengunjung dihitung per HP per hari. Daftar = pertama kali masuk dengan Google.</small>`}
   catch(e){b.innerHTML=`<div class="skel">Statistik belum bisa dimuat.</div>`}}
@@ -1373,12 +1416,12 @@ $("instNow").onclick=async()=>{if(!dp)return;dp.prompt();const r=await dp.userCh
 if(isAnd&&!sa&&!off)setTimeout(()=>{B.hidden=false},2500);
 const ib=$("instAbout");if(ib){ib.hidden=!(isAnd&&!sa);ib.onclick=openM}
 }catch(e){}})();
-async function cekVersi(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();if(j.v&&String(j.v)!==APPV){if(!$("cook").hidden||$("ed").classList.contains("on"))return;if(sessionStorage.getItem("ms-upd")===String(j.v))return;sessionStorage.setItem("ms-upd",String(j.v));toast("✨ Versi baru tersedia, memperbarui…");setTimeout(()=>location.reload(),1200)}}catch(e){}}
+async function cekVersi(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();if(j.v&&String(j.v)!==APPV){if(!$("cook").hidden||$("ed").classList.contains("on"))return;if(sessionStorage.getItem("ms-upd")===String(j.v))return;sessionStorage.setItem("ms-upd",String(j.v));toast("Versi baru tersedia, memperbarui…");setTimeout(()=>location.reload(),1200)}}catch(e){}}
 setTimeout(cekVersi,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")cekVersi()});
 
 
 /* ---------- Tema ---------- */
-function applyTheme(){const t=store.get("theme","auto");if(t==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;const b=$("thm");if(b)b.textContent=t==="dark"?"🌙":t==="light"?"☀️":"🌓"}
+function applyTheme(){const t=store.get("theme","auto");if(t==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;const b=$("thm");if(b)b.innerHTML=t==="dark"?"<svg class=i aria-hidden=true><use href=#i-moon /></svg>":t==="light"?"<svg class=i aria-hidden=true><use href=#i-sun /></svg>":"<svg class=i aria-hidden=true><use href=#i-sun-moon /></svg>"}
 if($("thm"))$("thm").onclick=()=>{const o=["auto","light","dark"],t=o[(o.indexOf(store.get("theme","auto"))+1)%3];store.set("theme",t);applyTheme();toast(t==="auto"?"Tema: ikuti HP":t==="dark"?"Tema gelap":"Tema terang")};
 applyTheme();
 
@@ -1388,13 +1431,13 @@ function subsOf(r){const out=[],seen=new Set();for(const line of r.b){const l=li
 
 /* ---------- Koleksi spesial ---------- */
 const nm=a=>r=>a.includes(r.n);
-const SPEC={sahur:{t:"🌙 Sahur cepat",f:r=>r.t<=15&&["Lauk","Nasi & Mie","Tumis","Sop"].includes(r.k)},
- bekal:{t:"🍱 Bekal sekolah",f:nm(["Telur Gulung","Perkedel Kentang","Nasi Goreng Kecap","Ayam Goreng Bawang","Tumis Buncis Wortel","Martabak Mie","Tahu Isi Sayur","Ayam Saus Tiram","Mie Goreng Sederhana","Orek Tempe","Telur Dadar Daun Bawang","Bihun Goreng","Nasi Kuning Rice Cooker","Udang Goreng Tepung","Tempe Goreng"])},
- lebaran:{t:"🕌 Lebaran & kumpul keluarga",f:nm(["Semur Ayam","Sambal Goreng Kentang","Ayam Goreng Kuning","Nasi Kuning Rice Cooker","Sayur Lodeh","Soto Ayam Sederhana","Nasi Uduk Rice Cooker","Tahu Tempe Bacem","Perkedel Kentang","Semur Telur","Ayam Kecap","Nasi Liwet Rice Cooker","Sambal Bajak"])},
- hemat:{t:"💸 Hemat akhir bulan",f:r=>est(r).rp/2<=5000},
- lombok:{t:"🌴 Masakan Lombok",f:r=>r.d==="Lombok"},
- nusantara:{t:"🗺️ Khas Nusantara",f:r=>r.k==="Khas Daerah"&&r.d!=="Lombok"},
- hujan:{t:"🌧 Hangat saat hujan",f:r=>r.k==="Sop"||["Mie Rebus Telur Sawi","Mie Nyemek","Bakwan Sayur","Tempe Mendoan","Tahu Goreng Crispy"].includes(r.n)}};
+const SPEC={sahur:{t:"<svg class=i aria-hidden=true><use href=#i-sunrise /></svg> Sahur cepat",f:r=>r.t<=15&&["Lauk","Nasi & Mie","Tumis","Sop"].includes(r.k)},
+ bekal:{t:"<svg class=i aria-hidden=true><use href=#i-backpack /></svg> Bekal sekolah",f:nm(["Telur Gulung","Perkedel Kentang","Nasi Goreng Kecap","Ayam Goreng Bawang","Tumis Buncis Wortel","Martabak Mie","Tahu Isi Sayur","Ayam Saus Tiram","Mie Goreng Sederhana","Orek Tempe","Telur Dadar Daun Bawang","Bihun Goreng","Nasi Kuning Rice Cooker","Udang Goreng Tepung","Tempe Goreng"])},
+ lebaran:{t:"<svg class=i aria-hidden=true><use href=#i-moon /></svg> Lebaran & kumpul keluarga",f:nm(["Semur Ayam","Sambal Goreng Kentang","Ayam Goreng Kuning","Nasi Kuning Rice Cooker","Sayur Lodeh","Soto Ayam Sederhana","Nasi Uduk Rice Cooker","Tahu Tempe Bacem","Perkedel Kentang","Semur Telur","Ayam Kecap","Nasi Liwet Rice Cooker","Sambal Bajak"])},
+ hemat:{t:"<svg class=i aria-hidden=true><use href=#i-wallet /></svg> Hemat akhir bulan",f:r=>est(r).rp/2<=5000},
+ lombok:{t:"<svg class=i aria-hidden=true><use href=#i-tree-palm /></svg> Masakan Lombok",f:r=>r.d==="Lombok"},
+ nusantara:{t:"<svg class=i aria-hidden=true><use href=#i-map-pin /></svg> Khas Nusantara",f:r=>r.k==="Khas Daerah"&&r.d!=="Lombok"},
+ hujan:{t:"<svg class=i aria-hidden=true><use href=#i-cloud-rain /></svg> Hangat saat hujan",f:r=>r.k==="Sop"||["Mie Rebus Telur Sawi","Mie Nyemek","Bakwan Sayur","Tempe Mendoan","Tahu Goreng Crispy"].includes(r.n)}};
 
 function drawSpec(){const b=$("spec");if(!b)return;b.innerHTML=Object.entries(SPEC).map(([k,v])=>`<button class="lchip" aria-pressed="${spec===k}" data-s="${k}">${v.t}</button>`).join("");
   b.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>{spec=spec===x.dataset.s?"":x.dataset.s;drawSpec();drawGrid();if(spec)$("grid").scrollIntoView({behavior:"smooth",block:"start"})})}
@@ -1403,15 +1446,15 @@ drawSpec();
 
 
 /* ---------- Masakan per daerah ---------- */
-const REGE={"Lombok":"🌴","Yogyakarta":"🏯","Sumatera Barat":"🐃","Jawa Timur":"🌋","Jawa Tengah":"🛕","Jawa Barat":"🎋","Jakarta":"🏙️","Bali":"🌺","Sulawesi Selatan":"⛵","Sulawesi Utara":"🌶️","Maluku & Papua":"🐟","Aceh":"🕌"};
+const REGE={"Lombok":"<svg class=i aria-hidden=true><use href=#i-tree-palm /></svg>","Yogyakarta":"<svg class=i aria-hidden=true><use href=#i-landmark /></svg>","Sumatera Barat":"<svg class=i aria-hidden=true><use href=#i-mountain /></svg>","Jawa Timur":"<svg class=i aria-hidden=true><use href=#i-mountain /></svg>","Jawa Tengah":"<svg class=i aria-hidden=true><use href=#i-landmark /></svg>","Jawa Barat":"<svg class=i aria-hidden=true><use href=#i-leaf /></svg>","Jakarta":"<svg class=i aria-hidden=true><use href=#i-building-2 /></svg>","Bali":"<svg class=i aria-hidden=true><use href=#i-flower-2 /></svg>","Sulawesi Selatan":"<svg class=i aria-hidden=true><use href=#i-sailboat /></svg>","Sulawesi Utara":"<svg class=i aria-hidden=true><use href=#i-flame /></svg>","Maluku & Papua":"<svg class=i aria-hidden=true><use href=#i-fish /></svg>","Aceh":"<svg class=i aria-hidden=true><use href=#i-moon /></svg>"};
 const REGN={"Sumatera Barat":"Padang","Yogyakarta":"Jogja","Sulawesi Selatan":"Makassar","Sulawesi Utara":"Manado"};
 function drawRegs(){const b=$("regs");if(!b)return;const cnt={};R.forEach(r=>{if(r.d)cnt[r.d]=(cnt[r.d]||0)+1});const order=Object.keys(cnt).sort((a,c)=>(a==="Lombok"?-1:c==="Lombok"?1:cnt[c]-cnt[a]));
-  b.innerHTML=order.map(d=>{const r=R.find(x=>x.d===d&&img(x));return `<button class="reg" data-rg="${d}" aria-pressed="${reg===d}">${r?`<img src="${img(r)}" alt="" loading="lazy">`:""}<span class="re">${REGE[d]||"📍"}</span><b>${REGN[d]||d}</b><small>${REGN[d]?d+" · ":""}${cnt[d]} resep</small></button>`}).join("");
+  b.innerHTML=order.map(d=>{const r=R.find(x=>x.d===d&&img(x));return `<button class="reg" data-rg="${d}" aria-pressed="${reg===d}">${r?`<img src="${img(r)}" alt="" loading="lazy">`:""}<span class="re">${REGE[d]||I("map-pin")}</span><b>${REGN[d]||d}</b><small>${REGN[d]?d+" · ":""}${cnt[d]} resep</small></button>`}).join("");
   b.querySelectorAll("[data-rg]").forEach(x=>x.onclick=()=>{reg=reg===x.dataset.rg?"":x.dataset.rg;drawRegs();drawGrid();if(reg)$("grid").scrollIntoView({behavior:"smooth",block:"start"})})}
 drawRegs();
 /* ---------- Menu hari ini ---------- */
 function drawToday(){const b=$("todayBlk");if(!b)return;const d=new Date(),key=d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);const pool=R.filter(r=>!r.own&&r.k!=="Minuman"&&r.k!=="Sambal");let h=key;h=(h*9301+49297)%233280;const r=pool[h%pool.length];if(!r){b.hidden=true;return}
-  b.innerHTML=`<h2 class="h">Menu hari ini <small>${d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short"})}</small></h2><button class="today ${img(r)?"has":""}" id="todayR" style="background:${r.c}">${ph(r)}<span class="emo">${r.e}</span><div><span class="badge">⭐ PILIHAN HARI INI</span><b>${r.n}</b><span>${r.k} · ${r.t} menit · ± ${rp(est(r).rp/2)}/porsi</span></div></button>`;$("todayR").onclick=()=>openR(r)}
+  b.innerHTML=`<h2 class="h">Menu hari ini <small>${d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short"})}</small></h2><button class="today ${img(r)?"has":""}" id="todayR" style="background:${r.c}">${ph(r)}<span class="emo">${ART(r)}</span><div><span class="badge"><svg class=i aria-hidden=true><use href=#i-star /></svg> PILIHAN HARI INI</span><b>${r.n}</b><span>${r.k} · ${r.t} menit · ± ${rp(est(r).rp/2)}/porsi</span></div></button>`;$("todayR").onclick=()=>openR(r)}
 drawToday();
 /* ---------- Tantangan mingguan ---------- */
 let doneLog=store.get("dlog",[]);
@@ -1421,9 +1464,9 @@ function weekNo(d){const t=new Date(d);t.setHours(0,0,0,0);const day=(t.getDay()
 function drawChal(){const box=$("chBlk");if(!box)return;const w=weekNo(Date.now()),c=CHAL[w%CHAL.length];
   const names=[...new Set(doneLog.filter(x=>weekNo(x.ts)===w).map(x=>x.n))].map(n=>byName(n)||{n,L:[],k:""}).filter(c.f);
   const got=Math.min(names.length,c.n),ok=got>=c.n;let badges=store.get("badges",[]);
-  if(ok&&!badges.includes(w)){badges.push(w);store.set("badges",badges);toast("🏅 Tantangan minggu ini selesai! Lencana baru didapat")}
+  if(ok&&!badges.includes(w)){badges.push(w);store.set("badges",badges);toast("<svg class=i aria-hidden=true><use href=#i-medal /></svg> Tantangan minggu ini selesai! Lencana baru didapat")}
   const left=7-((new Date().getDay()+6)%7);
-  box.innerHTML=`<div class="chal"><small>TANTANGAN MINGGU INI · 🏅 ${badges.length} LENCANA</small><b>${ok?"✅ ":""}${c.t}</b><div class="bar"><i style="width:${got/c.n*100}%"></i></div><div class="meta"><span>${got} dari ${c.n} ${ok?"· Selesai!":""}</span><span>${left} hari lagi</span></div>${!ok?`<span style="font-size:.82rem;opacity:.85">Tandai “sudah dimasak” di resep untuk menambah progres.</span>`:""}</div>`}
+  box.innerHTML=`<div class="chal"><small>TANTANGAN MINGGU INI · <svg class=i aria-hidden=true><use href=#i-medal /></svg> ${badges.length} LENCANA</small><b>${ok?"<svg class=i aria-hidden=true><use href=#i-circle-check-big /></svg> ":""}${c.t}</b><div class="bar"><i style="width:${got/c.n*100}%"></i></div><div class="meta"><span>${got} dari ${c.n} ${ok?"· Selesai!":""}</span><span>${left} hari lagi</span></div>${!ok?`<span style="font-size:.82rem;opacity:.85">Tandai “sudah dimasak” di resep untuk menambah progres.</span>`:""}</div>`}
 drawChal();
 
 /* ---------- Pengingat (kalender) ---------- */
@@ -1468,7 +1511,7 @@ function drawReviews(r,L){const okP=x=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+
   let st=mineR?mineR.stars:0;
   f.innerHTML=`<form class="rform" id="rf"><b>${mineR?"Ubah ulasanmu":"Beri ulasan"}</b><div class="starpick" id="sp">${[1,2,3,4,5].map(i=>`<button type="button" data-v="${i}" aria-label="${i} bintang">★</button>`).join("")}</div>
     <textarea id="rb" maxlength="500" placeholder="Gimana rasanya? Ada tips? (opsional)">${mineR&&mineR.body?esc(mineR.body):""}</textarea>
-    <label class="rph"><input type="file" id="rp" accept="image/*" hidden><span class="btn sec" style="height:44px;padding:0 14px">📷 Foto hasil masakan</span><span id="rpv">${mineR&&okP(mineR.photo)?"Foto lama tetap dipakai":"Opsional"}</span></label>
+    <label class="rph"><input type="file" id="rp" accept="image/*" hidden><span class="btn sec" style="height:44px;padding:0 14px"><svg class=i aria-hidden=true><use href=#i-camera /></svg> Foto hasil masakan</span><span id="rpv">${mineR&&okP(mineR.photo)?"Foto lama tetap dipakai":"Opsional"}</span></label>
     <button class="btn org" type="submit" id="rs">Kirim ulasan</button></form>`;
   const paint=()=>$("sp").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v<=st));paint();
   $("sp").querySelectorAll("button").forEach(b=>b.onclick=()=>{st=+b.dataset.v;paint()});
